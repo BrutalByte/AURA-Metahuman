@@ -1,0 +1,26 @@
+# Core dependencies
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0 # ASGI server
+httpx>=0.25.0 # For making requests (to backend LLM server, memory, search)
+pydantic>=2.0.0 # For API request/response models
+asyncio>=3.4.3
+
+# --- Core LLM Backend ---
+# Choose ONE or have logic handle based on preference/detection
+vllm>=0.4.1 # Updated to available vLLM version
+# llama-cpp-python>=0.2.20 # Example Llama.cpp binding version (Optional, if using llama.cpp backend)
+
+# --- Token Counting ---
+tiktoken>=0.5.1 # For accurate OpenAI-style token counting
+
+# --- Utilities ---
+python-dotenv>=0.19.0
+tqdm>=4.65.0
+typing-extensions>=4.5.0
+loguru>=0.7.0
+psutil>=5.9.0 # For hardware detection (CPU/RAM)
+
+# --- Optional dependencies (If needed by specific models or tokenizers used directly) ---
+transformers>=4.36.0 # Usually vLLM/LlamaCPP handle model loading
+torch>=2.0.0
+accelerate>=0.20.0

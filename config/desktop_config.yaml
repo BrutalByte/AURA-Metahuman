@@ -1,0 +1,69 @@
+# Configuration specific to the AURA Desktop application process.
+
+# Desktop UI settings
+desktop:
+  ui_url: "http://localhost:8090" # URL of the web UI (local server)
+  # ui_url: "http://localhost:5173" # Use this URL when running Vite dev server for UI development
+
+# Service addresses used by the desktop app IF NOT running services via Docker Compose
+# If using Docker Compose, these are typically overridden by environment variables
+# or defaults pointing to localhost are sufficient if ports are mapped.
+services:
+  speech:
+    address: "localhost:50051" # gRPC Port for speech service
+    http_address: "localhost:50052" # REST API Port for speech service (cloning/management)
+  llm:
+    address: "localhost:8080" # LLM wrapper service address
+  memory:
+    address: "localhost:8001" # Mapped host port for memory service (defined in docker-compose.yml)
+  knowledge:
+    address: "localhost:8092" # Mapped host port for knowledge service
+  search:
+    address: "localhost:8091" # Mapped host port for search service
+  avatar:
+    address: "localhost:8095" # Mapped host port for avatar service
+  web_server:
+    address: "localhost:8090" # Address of the web server itself (for status checks?)
+
+# Logging configuration for the desktop application
+logging:
+  level: INFO # Logging level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  # file: aura_desktop_app.log # File path handled by logger.py using AURA_DATA_DIR
+
+# Security configuration for the autonomous agent testing sandbox
+security:
+  testing_sandbox:
+    # List of Python packages explicitly allowed for installation in the sandbox
+    allowed_packages:
+      - requests
+      - numpy
+      - pandas
+      - scipy
+      - beautifulsoup4
+      - pytest
+      - pytest-mock
+      - pillow # PIL fork
+      - pyyaml
+      - python-dateutil
+      - feedparser # Example: For a potential RSS feed plugin/goal
+      - pyjokes # Example: For a potential joke plugin/goal
+      # Add other commonly used, generally safe libraries here as needed
+
+    # List of Python packages explicitly blocked from installation/use in the sandbox
+    blocked_packages:
+      - os
+      - sys
+      - subprocess
+      - shutil
+      - socket # Restrict network access further via Docker network policies
+      - multiprocessing
+      # - threading # Threading is generally okay within Python sandbox, but could be blocked
+      - ctypes # Can be used to interact with C libraries / system internals
+
+    # If true, pip install --no-deps will be used in the sandbox Docker build.
+    # This forces explicit declaration of all dependencies (more secure).
+    pip_no_deps: true
+
+    # Optional: Specify a non-default Docker image tag for the sandbox base image.
+    # If commented out, defaults to 'aura-testing-sandbox:latest'.
+    # image_tag: aura-testing-sandbox:v1.1

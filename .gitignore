@@ -1,0 +1,74 @@
+# Python cache files and artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.so
+build/
+dist/
+wheels/
+*.spec
+.env
+*.log
+*~
+*.bak*
+*.bak_* # For timestamped backups
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Node.js / Web UI dependencies and build output
+aura_web_ui/node_modules/
+aura_web_ui/dist/
+aura_web_ui/build/
+yarn.lock
+package-lock.json
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+aura_web_ui/.vite/
+
+# IDE / Editor specific files
+.idea/
+.vscode/
+*.sublime-*
+*.tmproject
+
+# Data / Models / Caches (usually large and/or generated)
+data/vector_db/
+data/knowledge_graph/
+data/.pip_cache_sandbox/
+data/active_goals.json # Ignore goals file itself
+data/profile_*.json
+data/user_feedback.jsonl # Ignore feedback log
+models/
+aura_web_ui/.cache/
+services/**/.cache/ # Cache within services
+services/speech_service/speakers/*.wav
+services/memory_service/st_cache/
+/tmp/aura_tts_*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+.pytest_cache/
+htmlcov/
+.coverage*
+aura_desktop_app.log # Specific log file
+
+# Neo4j Data (external volume preferred)
+neo4j_data/
+neo4j_logs/
+neo4j_plugins/
+
+# Generated files (can be regenerated)
+aura_desktop/services/grpc_generated/
+services/**/grpc_generated/
+services/**/generated/
+
+# Other
+*.ipynb_checkpoints

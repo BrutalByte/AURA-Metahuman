@@ -1,0 +1,89 @@
+syntax = "proto3";
+
+package speech;
+
+service SpeechService {
+  // ASR endpoints
+  rpc StreamingRecognize(stream AudioChunk) returns (stream RecognitionResult);
+  rpc TranscribeAudio(AudioRequest) returns (TranscriptionResponse);
+  
+  // TTS endpoints
+  rpc SynthesizeSpeech(SynthesisRequest) returns (SynthesisResponse);
+  rpc StreamSynthesis(SynthesisRequest) returns (stream AudioChunk);
+  
+  // Voice modification/cloning
+  rpc CloneVoice(VoiceCloneRequest) returns (VoiceCloneResponse);
+  rpc ModifyVoice(VoiceModRequest) returns (VoiceModResponse);
+}
+
+message AudioChunk {
+  bytes audio_data = 1;
+  int32 sample_rate = 2;
+}
+
+message AudioRequest {
+  bytes audio_data = 1;
+  int32 sample_rate = 2;
+  string language_code = 3;
+  bool enable_timestamps = 4;
+}
+
+message RecognitionResult {
+  string text = 1;
+  bool is_final = 2;
+  float confidence = 3;
+  repeated TimeSegment segments = 4;
+}
+
+message TimeSegment {
+  float start_time = 1;
+  float end_time = 2;
+  string text = 3;
+}
+
+message TranscriptionResponse {
+  string text = 1;
+  repeated TimeSegment segments = 2;
+  float confidence = 3;
+}
+
+message SynthesisRequest {
+  string text = 1;
+  string voice_id = 2;
+  VoiceSettings voice_settings = 3;
+}
+
+message VoiceSettings {
+  float speed = 1;
+  float pitch = 2;
+  float energy = 3;
+  float stability = 4;
+  float similarity_boost = 5;
+}
+
+message SynthesisResponse {
+  bytes audio_data = 1;
+  int32 sample_rate = 2;
+}
+
+message VoiceCloneRequest {
+  bytes reference_audio = 1;
+  string speaker_name = 2;
+  int32 sample_rate = 3;
+}
+
+message VoiceCloneResponse {
+  string voice_id = 1;
+  string speaker_name = 2;
+}
+
+message VoiceModRequest {
+  bytes input_audio = 1;
+  VoiceSettings mod_settings = 2;
+  int32 sample_rate = 3;
+}
+
+message VoiceModResponse {
+  bytes modified_audio = 1;
+  int32 sample_rate = 2;
+}

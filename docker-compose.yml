@@ -1,0 +1,188 @@
+# Defines and configures the backend microservices for local development.
+
+version: '3.8'
+
+services:
+  speech_service:
+    build: ./services/speech_service
+    ports:
+      - "${SPEECH_SERVICE_GRPC_PORT:-50051}:50051" # Expose gRPC port
+      - "${SPEECH_SERVICE_HTTP_PORT:-50052}:50052" # Expose HTTP port
+    volumes:
+      - ./models/tts:/app/models/tts:ro
+      - ./services/speech_service/speakers:/app/speakers # RW for cloned voices
+      - ./services/speech_service/.cache:/app/.cache
+      - ./models/speech/hf_cache:/app/.cache/huggingface # Map HF cache for ASR model
+    environment:
+      - PYTHONUNBUFFERED=1
+      - SPEECH_SERVICE_PORT=50051 # Internal gRPC Port
+      - SPEECH_SERVICE_HTTP_PORT=50052 # Internal HTTP Port
+      - TTS_HOME=/app/models/tts
+      - AURA_DEVICE=${AURA_DEVICE:-cuda}
+      - ASR_MODEL_ID=${ASR_MODEL_ID:-distil-whisper/distil-large-v2}
+      - TRANSFORMERS_CACHE=/app/.cache/huggingface # For ASR model loading
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - AURA_AVATAR_SERVICE_ADDRESS=avatar_service:8095 # Use internal service name for avatar notifications
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  llm_service:
+    build: ./services/llm_service
+    ports:
+      - "${LLM_SERVICE_PORT:-8080}:8080"
+    volumes:
+      - ./models/llm:/app/models:ro # Mount models dir
+      - ./services/llm_service/.cache:/home/appuser/.cache # HF cache, etc.
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LLM_SERVICE_PORT=8080 # Internal Wrapper port
+      - VLLM_INTERNAL_PORT=${VLLM_INTERNAL_PORT:-8000} # Internal vLLM/Llama.cpp server port
+      - VLLM_HOST=127.0.0.1 # Internal binding for subprocess
+      - VLLM_MODEL=${VLLM_MODEL:-mistralai/Mistral-7B-Instruct-v0.1} # Default vLLM model
+      - LLAMA_CPP_MODEL_PATH=${LLAMA_CPP_MODEL_PATH} # Must be set if using llama_cpp backend
+      - AURA_LLM_BACKEND_PREFERENCE=${AURA_LLM_BACKEND_PREFERENCE:-vllm} # Or llama_cpp
+      - AURA_MEMORY_SERVICE_ADDRESS=memory_service:8000
+      - AURA_SEARCH_SERVICE_ADDRESS=search_service:8091
+      - AURA_KNOWLEDGE_SERVICE_ADDRESS=knowledge_service:8092
+      - AURA_AVAILABLE_LLM_MODELS=${AURA_AVAILABLE_LLM_MODELS:-${VLLM_MODEL}} # Comma-separated list for UI
+      - VLLM_GPU_UTILIZATION=0.90
+      - LLM_CONTEXT_TOKEN_LIMIT=3000 # Configurable context limit
+      - TIKTOKEN_ENCODING=cl100k_base # Tiktoken model
+      - HF_HOME=/home/appuser/.cache/huggingface
+      - TRANSFORMERS_CACHE=/home/appuser/.cache/huggingface/hub
+      - HF_HUB_CACHE=/home/appuser/.cache/huggingface/hub
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    depends_on:
+      - memory_service
+      - search_service
+      - knowledge_service
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  memory_service:
+    build: ./services/memory_service
+    ports:
+      - "${MEMORY_SERVICE_EXT_PORT:-8001}:8000"
+    volumes:
+      - vector_db:/app/data # Use named volume for ChromaDB persistence
+      - st_cache:/app/st_cache # Use named volume for SentenceTransformer model cache
+    environment:
+      - PYTHONUNBUFFERED=1
+      - CHROMA_PATH=/app/data
+      - MEMORY_SERVICE_PORT=8000 # Internal port
+      - EMBEDDING_MODEL_NAME=all-MiniLM-L6-v2
+      - SENTENCE_TRANSFORMERS_HOME=/app/st_cache # Tell library where to cache models
+      - CHROMA_COLLECTION=${CHROMA_COLLECTION:-aura_memory} # ChromaDB collection name
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+
+  knowledge_service:
+    build: ./services/knowledge_service
+    ports:
+      - "${KNOWLEDGE_SERVICE_PORT:-8092}:8092"
+    # volumes: # Data stored in Neo4j volume now
+    environment:
+      - PYTHONUNBUFFERED=1
+      - KNOWLEDGE_SERVICE_PORT=8092 # Internal port
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - NEO4J_URI=neo4j://neo4j:7687
+      - NEO4J_USER=neo4j
+      - NEO4J_PASSWORD=${NEO4J_PASSWORD} # Inject password from .env
+    depends_on:
+      neo4j:
+        condition: service_healthy # Wait for Neo4j healthcheck
+
+  search_service:
+    build: ./services/search_service
+    ports:
+      - "${SEARCH_SERVICE_PORT:-8091}:8091"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - SEARCH_SERVICE_PORT=8091 # Internal port
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - BRAVE_API_KEY=${BRAVE_API_KEY} # Inject API key from .env
+      - SEARCH_CACHE_TTL_SECONDS=3600
+
+  avatar_service:
+    build: ./services/avatar_service
+    ports:
+      - "${AVATAR_SERVICE_PORT:-8095}:8095"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - AVATAR_SERVICE_PORT=8095 # Internal port
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - AURA_DEVICE=${AURA_DEVICE:-cuda} # Pass device preference if V2F uses GPU
+    # Uncomment deploy section if V2F needs GPU resources
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+  aura_web_server:
+    build: ./services/aura_web_server
+    ports:
+      - "${AURA_WEB_SERVER_PORT:-8090}:8090"
+    volumes:
+      - ./aura_web_ui/dist:/app/ui_build:ro # Mount built UI files
+    environment:
+      - PYTHONUNBUFFERED=1
+      - AURA_WEB_SERVER_PORT=8090 # Internal port
+      - UI_BUILD_DIR=/app/ui_build
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      # Provide addresses of backend services for proxying
+      - AURA_LLM_SERVICE_ADDRESS=llm_service:8080
+      - AURA_SPEECH_SERVICE_ADDRESS=speech_service:50051 # gRPC Addr for WS proxy
+      - AURA_SPEECH_SERVICE_HTTP_ADDRESS=speech_service:50052 # HTTP Addr for REST proxy
+      - AURA_MEMORY_SERVICE_ADDRESS=memory_service:8000
+      - AURA_KNOWLEDGE_SERVICE_ADDRESS=knowledge_service:8092
+      - AURA_SEARCH_SERVICE_ADDRESS=search_service:8091
+      - AURA_AVATAR_SERVICE_ADDRESS=avatar_service:8095
+    depends_on: # Ensure backends start before gateway
+      - llm_service
+      - speech_service
+      - memory_service
+      - knowledge_service
+      - search_service
+      - avatar_service
+
+  neo4j:
+    image: neo4j:5 # Use official Neo4j 5 image
+    hostname: neo4j
+    ports:
+      - "7474:7474" # Browser UI
+      - "7687:7687" # Bolt protocol
+    volumes:
+      - neo4j_data:/data # Named volume for persistence
+      - neo4j_logs:/logs # Named volume for logs
+    environment:
+      - NEO4J_AUTH=neo4j/${NEO4J_PASSWORD} # Set auth from .env
+      # --- APOC Config ---
+      - NEO4J_apoc_export_file_enabled=true
+      - NEO4J_apoc_import_file_enabled=true
+      - NEO4J_apoc_import_file_use__neo4j__config=true
+      - NEO4J_dbms_security_procedures_unrestricted=apoc.* # Allow all APOC procedures (Review for security)
+      - NEO4JLABS_PLUGINS=["apoc"] # Load APOC plugin for Neo4j 5+
+    healthcheck:
+        test: ["CMD-SHELL", "wget --spider --quiet http://localhost:7474 || exit 1"] # Check browser port
+        interval: 10s
+        timeout: 5s
+        retries: 10
+
+# Volumes definition
+volumes:
+  neo4j_data: {}
+  neo4j_logs: {}
+  vector_db: {}
+  st_cache: {}
