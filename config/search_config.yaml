@@ -1,0 +1,6 @@
+# aura/config/search_config.yaml
+# Optional overrides for search_service if not set by env vars.
+
+# service_port: 8091
+# cache_ttl_seconds: 3600 # Time-to-live for cached search results
+# cache_max_size: 500 # Maximum number of cached search results

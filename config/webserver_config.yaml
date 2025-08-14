@@ -1,0 +1,5 @@
+# aura/config/webserver_config.yaml
+# Optional overrides for aura_web_server if not set by env vars.
+
+# service_port: 8090
+# ui_build_dir: "/app/ui_build" # Path inside container to static UI files

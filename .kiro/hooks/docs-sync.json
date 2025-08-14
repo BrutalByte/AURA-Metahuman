@@ -1,0 +1,41 @@
+{
+  "name": "Documentation Sync",
+  "description": "Automatically update documentation when source files change",
+  "triggers": [
+    {
+      "type": "file_change",
+      "patterns": [
+        "**/*.py",
+        "**/*.ts",
+        "**/*.tsx",
+        "**/*.js",
+        "**/*.jsx",
+        "**/*.proto",
+        "**/*.yaml",
+        "**/*.yml",
+        "docker-compose*.yml",
+        "requirements*.txt",
+        "package.json",
+        "pyproject.toml"
+      ],
+      "excludePatterns": [
+        "**/__pycache__/**",
+        "**/node_modules/**",
+        "**/.pytest_cache/**",
+        "**/dist/**",
+        "**/*_pb2.py",
+        "**/*_pb2_grpc.py",
+        "**/*.pyc",
+        "**/logs/**",
+        "**/volumes/**",
+        "**/.git/**"
+      ]
+    }
+  ],
+  "action": {
+    "type": "agent_request",
+    "prompt": "A source file has been modified in the AURA project. Please review the changes and update the relevant documentation accordingly. Focus on:\n\n1. Update README.md if core functionality, setup instructions, or project overview has changed\n2. Update files in the /docs folder if specific features, APIs, or architecture has been modified\n3. Ensure documentation reflects current capabilities and usage patterns\n4. Update any code examples or configuration samples if they're affected\n\nPlease analyze the changed file and determine what documentation updates are needed, then make the appropriate changes to keep documentation in sync with the codebase.",
+    "includeChangedFiles": true,
+    "autoApprove": false
+  }
+}

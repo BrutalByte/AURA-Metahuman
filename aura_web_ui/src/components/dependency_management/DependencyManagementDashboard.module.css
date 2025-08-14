@@ -1,0 +1,144 @@
+.dashboard {
+  padding: 20px;
+}
+
+.header {
+  margin-bottom: 20px;
+}
+
+.title {
+  margin: 0 0 10px 0;
+  color: #333;
+}
+
+.subtitle {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.tabNavigation {
+  border-bottom: 2px solid #e0e0e0;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 0;
+}
+
+.tabButton {
+  padding: 12px 20px;
+  border: none;
+  background: transparent;
+  color: #666;
+  cursor: pointer;
+  border-radius: 4px 4px 0 0;
+  font-size: 14px;
+  font-weight: normal;
+  transition: all 0.2s ease;
+}
+
+.tabButton:hover:not(.active) {
+  background: #f0f0f0;
+}
+
+.tabButton:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+.tabButton.active {
+  background: #007bff;
+  color: white;
+  font-weight: bold;
+}
+
+.tabButton[aria-selected="true"] {
+  background: #007bff;
+  color: white;
+}
+
+.tabIcon {
+  margin-right: 8px;
+}
+
+.refreshContainer {
+  margin-bottom: 20px;
+  text-align: right;
+}
+
+.refreshButton {
+  padding: 8px 16px;
+  border: 1px solid #007bff;
+  background: white;
+  color: #007bff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.refreshButton:hover:not(:disabled) {
+  background: #007bff;
+  color: white;
+}
+
+.refreshButton:disabled {
+  background: #f0f0f0;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.errorContainer {
+  background: #ffe6e6;
+  border: 1px solid #ff9999;
+  border-radius: 4px;
+  padding: 12px;
+  margin-bottom: 20px;
+  color: #cc0000;
+}
+
+.tabContent {
+  /* Tab content styles */
+}
+
+.visualizationTab {
+  /* Visualization specific styles */
+}
+
+.sectionHeader {
+  margin-bottom: 20px;
+}
+
+.sectionTitle {
+  margin: 0 0 10px 0;
+}
+
+.sectionDescription {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.loadingContainer,
+.emptyContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+  background: #f9f9f9;
+  border-radius: 4px;
+}
+
+.loadingContent,
+.emptyContent {
+  text-align: center;
+}
+
+.loadingIcon,
+.emptyIcon {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.emptyContent {
+  color: #666;
+}

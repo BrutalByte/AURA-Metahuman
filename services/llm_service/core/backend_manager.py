@@ -174,7 +174,7 @@ class BackendManager:
                 strategy["backend"]="error"
                 strategy["error_message"]="vLLM backend chosen but library not installed."
                 return
-            command = ["python", "-m", "vllm.entrypoints.openai.api_server"] + backend_args
+            command = ["python3", "-m", "vllm.entrypoints.openai.api_server"] + backend_args
         elif self.backend_type == "llama_cpp":
             # Check if llama_cpp module is importable
             try:
@@ -184,7 +184,7 @@ class BackendManager:
                 strategy["backend"]="error"
                 strategy["error_message"]="llama-cpp-python backend chosen but library not installed."
                 return
-            command = ["python", "-m", "llama_cpp.server"] + backend_args
+            command = ["python3", "-m", "llama_cpp.server"] + backend_args
         else:
             logger.error(f"Unknown backend type: {self.backend_type}")
             return

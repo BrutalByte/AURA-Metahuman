@@ -7,16 +7,21 @@ from typing import Iterator, Optional
 import numpy as np
 import torch
 import whisper_timestamped
-from coqui_xtts_trainer import XTTSv2
+import os
+import sys
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
+# from coqui_xtts_trainer import XTTSv2 # Temporarily commented out due to package availability
 from fastapi import FastAPI, UploadFile
 from grpc import aio
 from pydantic import BaseModel
 from transformers import pipeline
+import uvicorn
 
 # Import generated gRPC code
 from speech_pb2 import (
     AudioChunk, RecognitionResult, TranscriptionResponse,
-    SynthesisResponse, VoiceCloneResponse, VoiceModResponse
+    SynthesisResponse, VoiceCloneResponse, VoiceModResponse, TimeSegment
 )
 from speech_pb2_grpc import SpeechServiceServicer, add_SpeechServiceServicer_to_server
 
@@ -34,11 +39,11 @@ class SpeechService(SpeechServiceServicer):
         
         # Initialize TTS model
         logger.info("Loading TTS model...")
-        self.tts_model = XTTSv2.from_pretrained('tts_models/multilingual/multi-dataset/xtts_v2')
-        self.tts_model.to(self.device)
+        # self.tts_model = XTTSv2.from_pretrained('tts_models/multilingual/multi-dataset/xtts_v2')
+        # self.tts_model.to(self.device)
         
         # Voice modification pipeline
-        self.voice_mod_pipeline = pipeline('audio-to-audio', model='voice-mod-base')
+        self.voice_mod_pipeline = pipeline('audio-to-audio', model='voice-mod-base', token=os.environ.get("HF_TOKEN"))
         
         # Store cloned voices
         self.voice_embeddings = {}
@@ -81,13 +86,13 @@ class SpeechService(SpeechServiceServicer):
             voice_settings = request.voice_settings
             
             # Apply voice settings
-            self.tts_model.set_voice_settings(
-                speed=voice_settings.speed,
-                pitch=voice_settings.pitch,
-                energy=voice_settings.energy,
-                stability=voice_settings.stability,
-                similarity_boost=voice_settings.similarity_boost
-            )
+            # self.tts_model.set_voice_settings(
+            #     speed=voice_settings.speed,
+            #     pitch=voice_settings.pitch,
+            #     energy=voice_settings.energy,
+            #     stability=voice_settings.stability,
+            #     similarity_boost=voice_settings.similarity_boost
+            # )
             
             # Generate speech
             audio = await self._generate_speech(
@@ -188,7 +193,7 @@ class SpeechService(SpeechServiceServicer):
         """Generate speech using XTTSv2"""
         voice_embedding = self.voice_embeddings.get(voice_id)
         return await asyncio.to_thread(
-            self.tts_model.synthesize,
+            # self.tts_model.synthesize,
             text,
             voice_embedding=voice_embedding
         )
@@ -196,7 +201,7 @@ class SpeechService(SpeechServiceServicer):
     async def _generate_voice_embedding(self, audio: np.ndarray) -> np.ndarray:
         """Generate voice embedding for cloning"""
         return await asyncio.to_thread(
-            self.tts_model.extract_voice_embedding,
+            # self.tts_model.extract_voice_embedding,
             audio
         )
     
@@ -231,14 +236,18 @@ async def serve():
     
     # Start FastAPI server for REST endpoints
     app = FastAPI()
-    # Add REST endpoints here if needed
+
+    @app.get("/health")
+    async def health():
+        return {"status": "ok"}
+
+    config = uvicorn.Config(app, host="0.0.0.0", port=50052, log_level="info")
+    http_server = uvicorn.Server(config)
     
     # Run both servers
     await asyncio.gather(
         server.wait_for_termination(),
-        asyncio.create_task(
-            uvicorn.run(app, host='0.0.0.0', port=50052)
-        )
+        http_server.serve()
     )
 
 if __name__ == '__main__':

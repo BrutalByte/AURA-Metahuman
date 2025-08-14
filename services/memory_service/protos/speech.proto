@@ -1,0 +1,79 @@
+syntax = "proto3";
+
+package aura.speech;
+
+// Service providing speech recognition and synthesis capabilities.
+service SpeechService {
+  // Performs real-time speech recognition on a stream of audio chunks.
+  // Client streams audio, server streams back transcriptions.
+  rpc RecognizeStream(stream RecognizeRequest) returns (stream RecognizeResponse);
+
+  // Synthesizes speech from text and returns the complete audio content.
+  rpc Synthesize(SynthesizeRequest) returns (SynthesizeResponse);
+
+  // Synthesizes speech from text and streams the audio content back in chunks.
+  rpc SynthesizeStream(SynthesizeRequest) returns (stream AudioChunk);
+
+  // Creates a new voice clone based on provided audio samples.
+  rpc CloneVoice(CloneVoiceRequest) returns (CloneVoiceResponse);
+
+  // Modifies an existing cloned voice based on specified parameters.
+  rpc ModifyVoice(ModifyVoiceRequest) returns (ModifyVoiceResponse);
+}
+
+// Request message for RecognizeStream containing a chunk of audio data.
+message RecognizeRequest {
+  bytes audio_chunk = 1; // Raw audio bytes (expected format: 16kHz, 16-bit PCM, mono).
+  // string language = 2; // Optional: Language hint for ASR model (e.g., "en").
+}
+
+// Response message for RecognizeStream containing transcribed text.
+message RecognizeResponse {
+  string transcript = 1; // The transcribed text segment.
+  bool is_final = 2;     // True if this is the final transcription for an utterance/segment.
+}
+
+// Request message for Synthesize and SynthesizeStream.
+message SynthesizeRequest {
+  string text = 1;        // The text to synthesize.
+  string voice_id = 2;    // Identifier for the target voice ("default" or a cloned voice ID).
+  float speed = 3;        // Playback speed factor (1.0 is normal, >1 faster, <1 slower). Range usually 0.5-2.0.
+  string language = 4;    // Language code for TTS model (e.g., "en", "es").
+}
+
+// Response message for Synthesize containing the complete audio.
+message SynthesizeResponse {
+  bytes audio_content = 1; // Complete synthesized audio (WAV format bytes).
+}
+
+// Response message for SynthesizeStream containing a chunk of audio data.
+message AudioChunk {
+  bytes audio_chunk = 1; // Chunk of synthesized audio data (e.g., 16-bit PCM). Sample rate defined by TTS model (e.g., 24kHz).
+}
+
+// Request message for CloneVoice.
+message CloneVoiceRequest {
+  string user_id = 1;           // Optional identifier to help name the cloned voice file.
+  repeated bytes audio_samples = 2; // One or more audio samples (WAV format bytes expected).
+}
+
+// Response message for CloneVoice.
+message CloneVoiceResponse {
+  string voice_id = 1; // Identifier assigned to the newly cloned voice (used for file storage and synthesis).
+  bool success = 2;    // True if cloning was successful.
+  string message = 3;  // Status message (e.g., "Success" or error details).
+}
+
+// Request message for ModifyVoice.
+message ModifyVoiceRequest {
+  string base_voice_id = 1;       // ID of an existing *cloned* voice to use as the base. Cannot be "default".
+  map<string, float> modifications = 2; // Key-value pairs for modifications, e.g., {"pitch_semitones": 2.0, "speed_ratio": 1.1}.
+  string new_voice_id_request = 3; // Optional suggested base name for the new modified voice file.
+}
+
+// Response message for ModifyVoice.
+message ModifyVoiceResponse {
+  string new_voice_id = 1; // Identifier assigned to the generated modified voice.
+  bool success = 2;      // True if modification was successful.
+  string message = 3;    // Status message.
+}

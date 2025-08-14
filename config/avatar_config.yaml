@@ -1,0 +1,6 @@
+# aura/config/avatar_config.yaml
+# Optional overrides for avatar_service if not set by env vars.
+
+# service_port: 8095
+# device: "cuda" # For potential future V2F model inference
+# v2f_model_id: "facebook/wav2vec2-large-slavic-voxpopuli-v2" # Example placeholder

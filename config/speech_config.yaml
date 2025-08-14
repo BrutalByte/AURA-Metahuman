@@ -1,0 +1,10 @@
+# aura/config/speech_config.yaml
+# Optional overrides for speech_service if not set by env vars.
+
+# grpc_port: 50051
+# http_port: 50052
+# device: "cuda" # 'cuda' or 'cpu' for model inference
+# asr_model_id: "distil-whisper/distil-large-v2" # Hugging Face ID for ASR model
+# tts_model_path: "/app/models/tts" # Path inside container where XTTS model exists
+# speaker_clone_dir: "/app/speakers" # Path inside container for cloned voice WAV files
+# vad_aggressiveness: 3 # VAD sensitivity (0-3)

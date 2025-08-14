@@ -1,0 +1,5 @@
+# aura/config/knowledge_config.yaml
+# Optional overrides for knowledge_service if not set by env vars.
+
+# service_port: 8092
+# neo4j_uri: "neo4j://neo4j:7687" # Address of the Neo4j database service

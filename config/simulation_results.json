@@ -1,0 +1,4022 @@
+{
+  "results": {
+    "database_failure": {
+      "failed_services": [
+        "database"
+      ],
+      "affected_services": {
+        "web_server": "critical",
+        "api_service": "critical",
+        "frontend": "critical"
+      },
+      "cascade_path": [
+        [
+          "database"
+        ],
+        [
+          "web_server",
+          "api_service"
+        ],
+        [
+          "frontend"
+        ]
+      ],
+      "recovery_plan": {
+        "services": [
+          "database",
+          "web_server",
+          "api_service",
+          "frontend"
+        ],
+        "parallel_groups": [
+          [
+            "database"
+          ],
+          [
+            "web_server",
+            "api_service"
+          ],
+          [
+            "frontend"
+          ]
+        ],
+        "estimated_total_time": 526.5600000000001,
+        "critical_path": [
+          "frontend",
+          "api_service",
+          "database"
+        ],
+        "service_recovery_times": {
+          "database": 208.8,
+          "web_server": 169.92,
+          "frontend": 147.84,
+          "api_service": 150.48
+        }
+      },
+      "metrics": {
+        "impact_counts": {
+          "critical": 3,
+          "degraded": 0,
+          "minimal": 0
+        },
+        "cascade_metrics": {
+          "depth": 3,
+          "width": 2,
+          "total_affected": 3
+        },
+        "recovery_metrics": {
+          "total_services_to_recover": 4,
+          "parallel_groups": 3,
+          "critical_path_length": 3,
+          "estimated_total_time": 526.5600000000001
+        },
+        "criticality_metrics": {
+          "avg_criticality_failed": 0.8,
+          "avg_criticality_affected": 0.7333333333333334,
+          "max_criticality_failed": 0.8,
+          "max_criticality_affected": 0.9
+        },
+        "impact_score": 4.420000000000001,
+        "total_affected_services": 3,
+        "total_failed_services": 1
+      },
+      "simulation_time": "2025-08-04T22:09:22.038461"
+    },
+    "cache_failure": {
+      "failed_services": [
+        "cache"
+      ],
+      "affected_services": {
+        "web_server": "degraded"
+      },
+      "cascade_path": [
+        [
+          "cache"
+        ]
+      ],
+      "recovery_plan": {
+        "services": [
+          "cache"
+        ],
+        "parallel_groups": [
+          [
+            "cache"
+          ]
+        ],
+        "estimated_total_time": 194.4,
+        "critical_path": [
+          "cache"
+        ],
+        "service_recovery_times": {
+          "cache": 194.4
+        }
+      },
+      "metrics": {
+        "impact_counts": {
+          "critical": 0,
+          "degraded": 1,
+          "minimal": 0
+        },
+        "cascade_metrics": {
+          "depth": 1,
+          "width": 1,
+          "total_affected": 1
+        },
+        "recovery_metrics": {
+          "total_services_to_recover": 1,
+          "parallel_groups": 1,
+          "critical_path_length": 1,
+          "estimated_total_time": 194.4
+        },
+        "criticality_metrics": {
+          "avg_criticality_failed": 0.4,
+          "avg_criticality_affected": 0.9,
+          "max_criticality_failed": 0.4,
+          "max_criticality_affected": 0.9
+        },
+        "impact_score": 1.26,
+        "total_affected_services": 1,
+        "total_failed_services": 1
+      },
+      "simulation_time": "2025-08-04T22:09:22.040965"
+    },
+    "test_cache_failure": {
+      "failed_services": [
+        "cache"
+      ],
+      "affected_services": {
+        "web_server": "degraded"
+      },
+      "cascade_path": [
+        [
+          "cache"
+        ]
+      ],
+      "recovery_plan": {
+        "services": [
+          "cache"
+        ],
+        "parallel_groups": [
+          [
+            "cache"
+          ]
+        ],
+        "estimated_total_time": 194.4,
+        "critical_path": [
+          "cache"
+        ],
+        "service_recovery_times": {
+          "cache": 194.4
+        }
+      },
+      "metrics": {
+        "impact_counts": {
+          "critical": 0,
+          "degraded": 1,
+          "minimal": 0
+        },
+        "cascade_metrics": {
+          "depth": 1,
+          "width": 1,
+          "total_affected": 1
+        },
+        "recovery_metrics": {
+          "total_services_to_recover": 1,
+          "parallel_groups": 1,
+          "critical_path_length": 1,
+          "estimated_total_time": 194.4
+        },
+        "criticality_metrics": {
+          "avg_criticality_failed": 0.4,
+          "avg_criticality_affected": 0.9,
+          "max_criticality_failed": 0.4,
+          "max_criticality_affected": 0.9
+        },
+        "impact_score": 1.26,
+        "total_affected_services": 1,
+        "total_failed_services": 1
+      },
+      "simulation_time": "2025-08-04T22:09:22.067494"
+    },
+    "Cascade_database_20250804_220921": {
+      "failed_services": [
+        "database"
+      ],
+      "affected_services": {
+        "web_server": "critical",
+        "api_service": "critical",
+        "frontend": "critical"
+      },
+      "cascade_path": [
+        [
+          "database"
+        ],
+        [
+          "web_server",
+          "api_service"
+        ],
+        [
+          "frontend"
+        ]
+      ],
+      "recovery_plan": {
+        "services": [
+          "database",
+          "web_server",
+          "api_service",
+          "frontend"
+        ],
+        "parallel_groups": [
+          [
+            "database"
+          ],
+          [
+            "web_server",
+            "api_service"
+          ],
+          [
+            "frontend"
+          ]
+        ],
+        "estimated_total_time": 526.5600000000001,
+        "critical_path": [
+          "frontend",
+          "api_service",
+          "database"
+        ],
+        "service_recovery_times": {
+          "database": 208.8,
+          "web_server": 169.92,
+          "frontend": 147.84,
+          "api_service": 150.48
+        }
+      },
+      "metrics": {
+        "impact_counts": {
+          "critical": 3,
+          "degraded": 0,
+          "minimal": 0
+        },
+        "cascade_metrics": {
+          "depth": 3,
+          "width": 2,
+          "total_affected": 3
+        },
+        "recovery_metrics": {
+          "total_services_to_recover": 4,
+          "parallel_groups": 3,
+          "critical_path_length": 3,
+          "estimated_total_time": 526.5600000000001
+        },
+        "criticality_metrics": {
+          "avg_criticality_failed": 0.8,
+          "avg_criticality_affected": 0.7333333333333334,
+          "max_criticality_failed": 0.8,
+          "max_criticality_affected": 0.9
+        },
+        "impact_score": 4.420000000000001,
+        "total_affected_services": 3,
+        "total_failed_services": 1
+      },
+      "simulation_time": "2025-08-04T22:09:21.988220"
+    },
+    "test_database_failure": {
+      "failed_services": [
+        "database"
+      ],
+      "affected_services": {
+        "web_server": "critical",
+        "api_service": "critical",
+        "frontend": "critical"
+      },
+      "cascade_path": [
+        [
+          "database"
+        ],
+        [
+          "web_server",
+          "api_service"
+        ],
+        [
+          "frontend"
+        ]
+      ],
+      "recovery_plan": {
+        "services": [
+          "database",
+          "api_service",
+          "frontend",
+          "web_server"
+        ],
+        "parallel_groups": [
+          [
+            "database"
+          ],
+          [
+            "web_server",
+            "api_service"
+          ],
+          [
+            "frontend"
+          ]
+        ],
+        "estimated_total_time": 526.5600000000001,
+        "critical_path": [
+          "frontend",
+          "api_service",
+          "database"
+        ],
+        "service_recovery_times": {
+          "frontend": 147.84,
+          "web_server": 169.92,
+          "database": 208.8,
+          "api_service": 150.48
+        }
+      },
+      "metrics": {
+        "impact_counts": {
+          "critical": 3,
+          "degraded": 0,
+          "minimal": 0
+        },
+        "cascade_metrics": {
+          "depth": 3,
+          "width": 2,
+          "total_affected": 3
+        },
+        "recovery_metrics": {
+          "total_services_to_recover": 4,
+          "parallel_groups": 3,
+          "critical_path_length": 3,
+          "estimated_total_time": 526.5600000000001
+        },
+        "criticality_metrics": {
+          "avg_criticality_failed": 0.8,
+          "avg_criticality_affected": 0.7333333333333334,
+          "max_criticality_failed": 0.8,
+          "max_criticality_affected": 0.9
+        },
+        "impact_score": 4.420000000000001,
+        "total_affected_services": 3,
+        "total_failed_services": 1
+      },
+      "simulation_time": "2025-08-04T22:22:10.847469"
+    },
+    "benchmark_single_0": {
+      "failed_services": [
+        "service_0"
+      ],
+      "affected_services": {
+        "service_15": "critical",
+        "service_28": "critical",
+        "service_13": "critical",
+        "service_23": "critical",
+        "service_20": "critical",
+        "service_29": "critical",
+        "service_16": "critical",
+        "service_21": "critical",
+        "service_14": "critical",
+        "service_22": "critical",
+        "service_10": "critical",
+        "service_19": "critical",
+        "service_26": "critical",
+        "service_12": "critical",
+        "service_18": "critical",
+        "service_17": "critical",
+        "service_24": "critical",
+        "service_25": "critical",
+        "service_27": "critical",
+        "service_11": "critical",
+        "service_58": "critical",
+        "service_57": "critical",
+        "service_34": "critical",
+        "service_31": "critical",
+        "service_40": "critical",
+        "service_44": "critical",
+        "service_51": "critical",
+        "service_39": "critical",
+        "service_52": "critical",
+        "service_38": "critical",
+        "service_43": "critical",
+        "service_53": "critical",
+        "service_45": "critical",
+        "service_32": "critical",
+        "service_42": "critical",
+        "service_41": "critical",
+        "service_30": "critical",
+        "service_47": "critical",
+        "service_37": "critical",
+        "service_50": "critical",
+        "service_59": "critical",
+        "service_35": "critical",
+        "service_46": "critical",
+        "service_54": "critical",
+        "service_48": "critical",
+        "service_49": "critical",
+        "service_33": "critical",
+        "service_56": "critical",
+        "service_36": "critical",
+        "service_55": "critical",
+        "service_60": "critical",
+        "service_63": "critical",
+        "service_74": "critical",
+        "service_66": "critical",
+        "service_61": "critical",
+        "service_70": "critical",
+        "service_68": "critical",
+        "service_67": "critical",
+        "service_62": "critical",
+        "service_64": "critical",
+        "service_69": "critical",
+        "service_72": "critical",
+        "service_73": "critical",
+        "service_71": "critical",
+        "service_65": "critical"
+      },
+      "cascade_path": [
+        [
+          "service_0"
+        ],
+        [
+          "service_15",
+          "service_28",
+          "service_13",
+          "service_23",
+          "service_20",
+          "service_29",
+          "service_16",
+          "service_21",
+          "service_14",
+          "service_22",
+          "service_10",
+          "service_19",
+          "service_26",
+          "service_12",
+          "service_18",
+          "service_17",
+          "service_24",
+          "service_25",
+          "service_27",
+          "service_11"
+        ],
+        [
+          "service_58",
+          "service_57",
+          "service_34",
+          "service_31",
+          "service_40",
+          "service_44",
+          "service_51",
+          "service_39",
+          "service_52",
+          "service_38",
+          "service_43",
+          "service_53",
+          "service_45",
+          "service_32",
+          "service_42",
+          "service_41",
+          "service_30",
+          "service_47",
+          "service_37",
+          "service_50",
+          "service_59",
+          "service_35",
+          "service_46",
+          "service_54",
+          "service_48",
+          "service_49",
+          "service_33",
+          "service_56",
+          "service_36",
+          "service_55"
+        ],
+        [
+          "service_60",
+          "service_63",
+          "service_74",
+          "service_66",
+          "service_61",
+          "service_70",
+          "service_68",
+          "service_67",
+          "service_62",
+          "service_64",
+          "service_69",
+          "service_72",
+          "service_73",
+          "service_71",
+          "service_65"
+        ]
+      ],
+      "recovery_plan": {
+        "services": [
+          "service_0",
+          "service_15",
+          "service_19",
+          "service_10",
+          "service_17",
+          "service_12",
+          "service_18",
+          "service_11",
+          "service_24",
+          "service_13",
+          "service_23",
+          "service_16",
+          "service_21",
+          "service_14",
+          "service_22",
+          "service_20",
+          "service_58",
+          "service_28",
+          "service_57",
+          "service_31",
+          "service_40",
+          "service_44",
+          "service_38",
+          "service_45",
+          "service_42",
+          "service_47",
+          "service_37",
+          "service_35",
+          "service_46",
+          "service_49",
+          "service_34",
+          "service_39",
+          "service_43",
+          "service_32",
+          "service_41",
+          "service_30",
+          "service_48",
+          "service_33",
+          "service_36",
+          "service_66",
+          "service_64",
+          "service_69",
+          "service_73",
+          "service_53",
+          "service_26",
+          "service_50",
+          "service_59",
+          "service_55",
+          "service_51",
+          "service_61",
+          "service_52",
+          "service_68",
+          "service_29",
+          "service_60",
+          "service_63",
+          "service_74",
+          "service_65",
+          "service_70",
+          "service_67",
+          "service_25",
+          "service_62",
+          "service_71",
+          "service_54",
+          "service_72",
+          "service_27",
+          "service_56"
+        ],
+        "parallel_groups": [
+          [
+            "service_0"
+          ],
+          [
+            "service_15",
+            "service_28",
+            "service_13"
+          ],
+          [
+            "service_16",
+            "service_21",
+            "service_22"
+          ],
+          [
+            "service_10",
+            "service_19",
+            "service_26"
+          ],
+          [
+            "service_12",
+            "service_18",
+            "service_24"
+          ],
+          [
+            "service_11",
+            "service_23",
+            "service_29"
+          ],
+          [
+            "service_14",
+            "service_17",
+            "service_25"
+          ],
+          [
+            "service_27",
+            "service_20"
+          ],
+          [
+            "service_58",
+            "service_57",
+            "service_31"
+          ],
+          [
+            "service_40",
+            "service_44",
+            "service_38"
+          ],
+          [
+            "service_45",
+            "service_53",
+            "service_42"
+          ],
+          [
+            "service_47",
+            "service_37",
+            "service_50"
+          ],
+          [
+            "service_49",
+            "service_55",
+            "service_34"
+          ],
+          [
+            "service_51",
+            "service_39",
+            "service_52"
+          ],
+          [
+            "service_41",
+            "service_30",
+            "service_54"
+          ],
+          [
+            "service_33",
+            "service_56",
+            "service_36"
+          ],
+          [
+            "service_59",
+            "service_35",
+            "service_46"
+          ],
+          [
+            "service_43",
+            "service_32",
+            "service_48"
+          ],
+          [
+            "service_66",
+            "service_69",
+            "service_61"
+          ],
+          [
+            "service_68",
+            "service_65",
+            "service_67"
+          ],
+          [
+            "service_72",
+            "service_64",
+            "service_73"
+          ],
+          [
+            "service_74",
+            "service_60",
+            "service_63"
+          ],
+          [
+            "service_70",
+            "service_62",
+            "service_71"
+          ]
+        ],
+        "estimated_total_time": 6974.4000000000015,
+        "critical_path": [
+          "service_66",
+          "service_34",
+          "service_15",
+          "service_0"
+        ],
+        "service_recovery_times": {
+          "service_15": 187.2,
+          "service_58": 330.0,
+          "service_28": 187.2,
+          "service_57": 330.0,
+          "service_31": 354.0,
+          "service_40": 354.0,
+          "service_44": 354.0,
+          "service_66": 381.6,
+          "service_13": 187.2,
+          "service_64": 381.6,
+          "service_38": 354.0,
+          "service_69": 381.6,
+          "service_73": 381.6,
+          "service_16": 187.2,
+          "service_21": 187.2,
+          "service_53": 330.0,
+          "service_45": 354.0,
+          "service_22": 187.2,
+          "service_42": 354.0,
+          "service_47": 354.0,
+          "service_37": 354.0,
+          "service_10": 187.2,
+          "service_19": 187.2,
+          "service_26": 187.2,
+          "service_12": 187.2,
+          "service_18": 187.2,
+          "service_50": 330.0,
+          "service_59": 330.0,
+          "service_35": 354.0,
+          "service_24": 187.2,
+          "service_46": 354.0,
+          "service_49": 354.0,
+          "service_11": 187.2,
+          "service_55": 330.0,
+          "service_34": 354.0,
+          "service_51": 330.0,
+          "service_39": 354.0,
+          "service_61": 381.6,
+          "service_52": 330.0,
+          "service_68": 381.6,
+          "service_23": 187.2,
+          "service_29": 187.2,
+          "service_43": 354.0,
+          "service_14": 187.2,
+          "service_32": 354.0,
+          "service_41": 354.0,
+          "service_30": 354.0,
+          "service_60": 381.6,
+          "service_63": 381.6,
+          "service_74": 381.6,
+          "service_17": 187.2,
+          "service_65": 381.6,
+          "service_70": 381.6,
+          "service_0": 216.0,
+          "service_67": 381.6,
+          "service_25": 187.2,
+          "service_62": 381.6,
+          "service_71": 381.6,
+          "service_54": 330.0,
+          "service_48": 354.0,
+          "service_72": 381.6,
+          "service_33": 354.0,
+          "service_27": 187.2,
+          "service_56": 330.0,
+          "service_36": 354.0,
+          "service_20": 187.2
+        }
+      },
+      "metrics": {
+        "impact_counts": {
+          "critical": 65,
+          "degraded": 0,
+          "minimal": 0
+        },
+        "cascade_metrics": {
+          "depth": 4,
+          "width": 30,
+          "total_affected": 65
+        },
+        "recovery_metrics": {
+          "total_services_to_recover": 66,
+          "parallel_groups": 23,
+          "critical_path_length": 4,
+          "estimated_total_time": 6974.4000000000015
+        },
+        "criticality_metrics": {
+          "avg_criticality_failed": 1.0,
+          "avg_criticality_affected": 0.7307692307692297,
+          "max_criticality_failed": 1.0,
+          "max_criticality_affected": 1.0
+        },
+        "impact_score": 79.5,
+        "total_affected_services": 65,
+        "total_failed_services": 1
+      },
+      "simulation_time": "2025-08-05T22:12:12.225946"
+    },
+    "benchmark_single_1": {
+      "failed_services": [
+        "service_1"
+      ],
+      "affected_services": {
+        "service_15": "critical",
+        "service_28": "critical",
+        "service_13": "critical",
+        "service_23": "critical",
+        "service_20": "critical",
+        "service_29": "critical",
+        "service_16": "critical",
+        "service_21": "critical",
+        "service_14": "critical",
+        "service_22": "critical",
+        "service_10": "critical",
+        "service_19": "critical",
+        "service_26": "critical",
+        "service_12": "critical",
+        "service_18": "critical",
+        "service_17": "critical",
+        "service_24": "critical",
+        "service_25": "critical",
+        "service_27": "critical",
+        "service_11": "critical",
+        "service_58": "critical",
+        "service_57": "critical",
+        "service_34": "critical",
+        "service_31": "critical",
+        "service_40": "critical",
+        "service_44": "critical",
+        "service_51": "critical",
+        "service_39": "critical",
+        "service_52": "critical",
+        "service_38": "critical",
+        "service_43": "critical",
+        "service_53": "critical",
+        "service_45": "critical",
+        "service_32": "critical",
+        "service_42": "critical",
+        "service_41": "critical",
+        "service_30": "critical",
+        "service_47": "critical",
+        "service_37": "critical",
+        "service_50": "critical",
+        "service_59": "critical",
+        "service_35": "critical",
+        "service_46": "critical",
+        "service_54": "critical",
+        "service_48": "critical",
+        "service_49": "critical",
+        "service_33": "critical",
+        "service_56": "critical",
+        "service_36": "critical",
+        "service_55": "critical",
+        "service_60": "critical",
+        "service_63": "critical",
+        "service_74": "critical",
+        "service_66": "critical",
+        "service_61": "critical",
+        "service_70": "critical",
+        "service_68": "critical",
+        "service_67": "critical",
+        "service_62": "critical",
+        "service_64": "critical",
+        "service_69": "critical",
+        "service_72": "critical",
+        "service_73": "critical",
+        "service_71": "critical",
+        "service_65": "critical"
+      },
+      "cascade_path": [
+        [
+          "service_1"
+        ],
+        [
+          "service_15",
+          "service_28",
+          "service_13",
+          "service_23",
+          "service_20",
+          "service_29",
+          "service_16",
+          "service_21",
+          "service_14",
+          "service_22",
+          "service_10",
+          "service_19",
+          "service_26",
+          "service_12",
+          "service_18",
+          "service_17",
+          "service_24",
+          "service_25",
+          "service_27",
+          "service_11"
+        ],
+        [
+          "service_58",
+          "service_57",
+          "service_34",
+          "service_31",
+          "service_40",
+          "service_44",
+          "service_51",
+          "service_39",
+          "service_52",
+          "service_38",
+          "service_43",
+          "service_53",
+          "service_45",
+          "service_32",
+          "service_42",
+          "service_41",
+          "service_30",
+          "service_47",
+          "service_37",
+          "service_50",
+          "service_59",
+          "service_35",
+          "service_46",
+          "service_54",
+          "service_48",
+          "service_49",
+          "service_33",
+          "service_56",
+          "service_36",
+          "service_55"
+        ],
+        [
+          "service_60",
+          "service_63",
+          "service_74",
+          "service_66",
+          "service_61",
+          "service_70",
+          "service_68",
+          "service_67",
+          "service_62",
+          "service_64",
+          "service_69",
+          "service_72",
+          "service_73",
+          "service_71",
+          "service_65"
+        ]
+      ],
+      "recovery_plan": {
+        "services": [
+          "service_1",
+          "service_15",
+          "service_19",
+          "service_10",
+          "service_17",
+          "service_12",
+          "service_18",
+          "service_11",
+          "service_24",
+          "service_13",
+          "service_23",
+          "service_16",
+          "service_21",
+          "service_14",
+          "service_22",
+          "service_20",
+          "service_58",
+          "service_28",
+          "service_57",
+          "service_31",
+          "service_40",
+          "service_44",
+          "service_38",
+          "service_45",
+          "service_42",
+          "service_47",
+          "service_37",
+          "service_35",
+          "service_46",
+          "service_49",
+          "service_34",
+          "service_39",
+          "service_43",
+          "service_32",
+          "service_41",
+          "service_30",
+          "service_48",
+          "service_33",
+          "service_36",
+          "service_66",
+          "service_64",
+          "service_69",
+          "service_73",
+          "service_53",
+          "service_26",
+          "service_50",
+          "service_59",
+          "service_55",
+          "service_51",
+          "service_61",
+          "service_52",
+          "service_68",
+          "service_29",
+          "service_60",
+          "service_63",
+          "service_74",
+          "service_65",
+          "service_70",
+          "service_67",
+          "service_25",
+          "service_62",
+          "service_71",
+          "service_54",
+          "service_72",
+          "service_27",
+          "service_56"
+        ],
+        "parallel_groups": [
+          [
+            "service_1"
+          ],
+          [
+            "service_15",
+            "service_28",
+            "service_13"
+          ],
+          [
+            "service_16",
+            "service_21",
+            "service_22"
+          ],
+          [
+            "service_10",
+            "service_19",
+            "service_26"
+          ],
+          [
+            "service_12",
+            "service_18",
+            "service_24"
+          ],
+          [
+            "service_11",
+            "service_23",
+            "service_29"
+          ],
+          [
+            "service_14",
+            "service_17",
+            "service_25"
+          ],
+          [
+            "service_27",
+            "service_20"
+          ],
+          [
+            "service_58",
+            "service_57",
+            "service_31"
+          ],
+          [
+            "service_40",
+            "service_44",
+            "service_38"
+          ],
+          [
+            "service_45",
+            "service_53",
+            "service_42"
+          ],
+          [
+            "service_47",
+            "service_37",
+            "service_50"
+          ],
+          [
+            "service_49",
+            "service_55",
+            "service_34"
+          ],
+          [
+            "service_51",
+            "service_39",
+            "service_52"
+          ],
+          [
+            "service_41",
+            "service_30",
+            "service_54"
+          ],
+          [
+            "service_33",
+            "service_56",
+            "service_36"
+          ],
+          [
+            "service_59",
+            "service_35",
+            "service_46"
+          ],
+          [
+            "service_43",
+            "service_32",
+            "service_48"
+          ],
+          [
+            "service_66",
+            "service_69",
+            "service_61"
+          ],
+          [
+            "service_68",
+            "service_65",
+            "service_67"
+          ],
+          [
+            "service_72",
+            "service_64",
+            "service_73"
+          ],
+          [
+            "service_74",
+            "service_60",
+            "service_63"
+          ],
+          [
+            "service_70",
+            "service_62",
+            "service_71"
+          ]
+        ],
+        "estimated_total_time": 6974.4000000000015,
+        "critical_path": [
+          "service_66",
+          "service_34",
+          "service_15",
+          "service_1"
+        ],
+        "service_recovery_times": {
+          "service_15": 187.2,
+          "service_58": 330.0,
+          "service_28": 187.2,
+          "service_57": 330.0,
+          "service_31": 354.0,
+          "service_40": 354.0,
+          "service_44": 354.0,
+          "service_66": 381.6,
+          "service_13": 187.2,
+          "service_64": 381.6,
+          "service_38": 354.0,
+          "service_69": 381.6,
+          "service_1": 216.0,
+          "service_73": 381.6,
+          "service_16": 187.2,
+          "service_21": 187.2,
+          "service_53": 330.0,
+          "service_45": 354.0,
+          "service_22": 187.2,
+          "service_42": 354.0,
+          "service_47": 354.0,
+          "service_37": 354.0,
+          "service_10": 187.2,
+          "service_19": 187.2,
+          "service_26": 187.2,
+          "service_12": 187.2,
+          "service_18": 187.2,
+          "service_50": 330.0,
+          "service_59": 330.0,
+          "service_35": 354.0,
+          "service_24": 187.2,
+          "service_46": 354.0,
+          "service_49": 354.0,
+          "service_11": 187.2,
+          "service_55": 330.0,
+          "service_34": 354.0,
+          "service_51": 330.0,
+          "service_39": 354.0,
+          "service_61": 381.6,
+          "service_52": 330.0,
+          "service_68": 381.6,
+          "service_23": 187.2,
+          "service_29": 187.2,
+          "service_43": 354.0,
+          "service_14": 187.2,
+          "service_32": 354.0,
+          "service_41": 354.0,
+          "service_30": 354.0,
+          "service_60": 381.6,
+          "service_63": 381.6,
+          "service_74": 381.6,
+          "service_17": 187.2,
+          "service_65": 381.6,
+          "service_70": 381.6,
+          "service_67": 381.6,
+          "service_25": 187.2,
+          "service_62": 381.6,
+          "service_71": 381.6,
+          "service_54": 330.0,
+          "service_48": 354.0,
+          "service_72": 381.6,
+          "service_33": 354.0,
+          "service_27": 187.2,
+          "service_56": 330.0,
+          "service_36": 354.0,
+          "service_20": 187.2
+        }
+      },
+      "metrics": {
+        "impact_counts": {
+          "critical": 65,
+          "degraded": 0,
+          "minimal": 0
+        },
+        "cascade_metrics": {
+          "depth": 4,
+          "width": 30,
+          "total_affected": 65
+        },
+        "recovery_metrics": {
+          "total_services_to_recover": 66,
+          "parallel_groups": 23,
+          "critical_path_length": 4,
+          "estimated_total_time": 6974.4000000000015
+        },
+        "criticality_metrics": {
+          "avg_criticality_failed": 1.0,
+          "avg_criticality_affected": 0.7307692307692297,
+          "max_criticality_failed": 1.0,
+          "max_criticality_affected": 1.0
+        },
+        "impact_score": 79.5,
+        "total_affected_services": 65,
+        "total_failed_services": 1
+      },
+      "simulation_time": "2025-08-05T22:12:12.237455"
+    },
+    "benchmark_single_2": {
+      "failed_services": [
+        "service_2"
+      ],
+      "affected_services": {
+        "service_15": "critical",
+        "service_28": "critical",
+        "service_13": "critical",
+        "service_23": "critical",
+        "service_20": "critical",
+        "service_29": "critical",
+        "service_16": "critical",
+        "service_21": "critical",
+        "service_14": "critical",
+        "service_22": "critical",
+        "service_10": "critical",
+        "service_19": "critical",
+        "service_26": "critical",
+        "service_12": "critical",
+        "service_18": "critical",
+        "service_17": "critical",
+        "service_24": "critical",
+        "service_25": "critical",
+        "service_27": "critical",
+        "service_11": "critical",
+        "service_58": "critical",
+        "service_57": "critical",
+        "service_34": "critical",
+        "service_31": "critical",
+        "service_40": "critical",
+        "service_44": "critical",
+        "service_51": "critical",
+        "service_39": "critical",
+        "service_52": "critical",
+        "service_38": "critical",
+        "service_43": "critical",
+        "service_53": "critical",
+        "service_45": "critical",
+        "service_32": "critical",
+        "service_42": "critical",
+        "service_41": "critical",
+        "service_30": "critical",
+        "service_47": "critical",
+        "service_37": "critical",
+        "service_50": "critical",
+        "service_59": "critical",
+        "service_35": "critical",
+        "service_46": "critical",
+        "service_54": "critical",
+        "service_48": "critical",
+        "service_49": "critical",
+        "service_33": "critical",
+        "service_56": "critical",
+        "service_36": "critical",
+        "service_55": "critical",
+        "service_60": "critical",
+        "service_63": "critical",
+        "service_74": "critical",
+        "service_66": "critical",
+        "service_61": "critical",
+        "service_70": "critical",
+        "service_68": "critical",
+        "service_67": "critical",
+        "service_62": "critical",
+        "service_64": "critical",
+        "service_69": "critical",
+        "service_72": "critical",
+        "service_73": "critical",
+        "service_71": "critical",
+        "service_65": "critical"
+      },
+      "cascade_path": [
+        [
+          "service_2"
+        ],
+        [
+          "service_15",
+          "service_28",
+          "service_13",
+          "service_23",
+          "service_20",
+          "service_29",
+          "service_16",
+          "service_21",
+          "service_14",
+          "service_22",
+          "service_10",
+          "service_19",
+          "service_26",
+          "service_12",
+          "service_18",
+          "service_17",
+          "service_24",
+          "service_25",
+          "service_27",
+          "service_11"
+        ],
+        [
+          "service_58",
+          "service_57",
+          "service_34",
+          "service_31",
+          "service_40",
+          "service_44",
+          "service_51",
+          "service_39",
+          "service_52",
+          "service_38",
+          "service_43",
+          "service_53",
+          "service_45",
+          "service_32",
+          "service_42",
+          "service_41",
+          "service_30",
+          "service_47",
+          "service_37",
+          "service_50",
+          "service_59",
+          "service_35",
+          "service_46",
+          "service_54",
+          "service_48",
+          "service_49",
+          "service_33",
+          "service_56",
+          "service_36",
+          "service_55"
+        ],
+        [
+          "service_60",
+          "service_63",
+          "service_74",
+          "service_66",
+          "service_61",
+          "service_70",
+          "service_68",
+          "service_67",
+          "service_62",
+          "service_64",
+          "service_69",
+          "service_72",
+          "service_73",
+          "service_71",
+          "service_65"
+        ]
+      ],
+      "recovery_plan": {
+        "services": [
+          "service_2",
+          "service_15",
+          "service_19",
+          "service_10",
+          "service_17",
+          "service_12",
+          "service_18",
+          "service_11",
+          "service_24",
+          "service_13",
+          "service_23",
+          "service_16",
+          "service_21",
+          "service_14",
+          "service_22",
+          "service_20",
+          "service_58",
+          "service_28",
+          "service_57",
+          "service_31",
+          "service_40",
+          "service_44",
+          "service_38",
+          "service_45",
+          "service_42",
+          "service_47",
+          "service_37",
+          "service_35",
+          "service_46",
+          "service_49",
+          "service_34",
+          "service_39",
+          "service_43",
+          "service_32",
+          "service_41",
+          "service_30",
+          "service_48",
+          "service_33",
+          "service_36",
+          "service_66",
+          "service_64",
+          "service_69",
+          "service_73",
+          "service_53",
+          "service_26",
+          "service_50",
+          "service_59",
+          "service_55",
+          "service_51",
+          "service_61",
+          "service_52",
+          "service_68",
+          "service_29",
+          "service_60",
+          "service_63",
+          "service_74",
+          "service_65",
+          "service_70",
+          "service_67",
+          "service_25",
+          "service_62",
+          "service_71",
+          "service_54",
+          "service_72",
+          "service_27",
+          "service_56"
+        ],
+        "parallel_groups": [
+          [
+            "service_2"
+          ],
+          [
+            "service_15",
+            "service_28",
+            "service_13"
+          ],
+          [
+            "service_16",
+            "service_21",
+            "service_22"
+          ],
+          [
+            "service_10",
+            "service_19",
+            "service_26"
+          ],
+          [
+            "service_12",
+            "service_18",
+            "service_24"
+          ],
+          [
+            "service_11",
+            "service_23",
+            "service_29"
+          ],
+          [
+            "service_14",
+            "service_17",
+            "service_25"
+          ],
+          [
+            "service_27",
+            "service_20"
+          ],
+          [
+            "service_58",
+            "service_57",
+            "service_31"
+          ],
+          [
+            "service_40",
+            "service_44",
+            "service_38"
+          ],
+          [
+            "service_45",
+            "service_53",
+            "service_42"
+          ],
+          [
+            "service_47",
+            "service_37",
+            "service_50"
+          ],
+          [
+            "service_49",
+            "service_55",
+            "service_34"
+          ],
+          [
+            "service_51",
+            "service_39",
+            "service_52"
+          ],
+          [
+            "service_41",
+            "service_30",
+            "service_54"
+          ],
+          [
+            "service_33",
+            "service_56",
+            "service_36"
+          ],
+          [
+            "service_59",
+            "service_35",
+            "service_46"
+          ],
+          [
+            "service_43",
+            "service_32",
+            "service_48"
+          ],
+          [
+            "service_66",
+            "service_69",
+            "service_61"
+          ],
+          [
+            "service_68",
+            "service_65",
+            "service_67"
+          ],
+          [
+            "service_72",
+            "service_64",
+            "service_73"
+          ],
+          [
+            "service_74",
+            "service_60",
+            "service_63"
+          ],
+          [
+            "service_70",
+            "service_62",
+            "service_71"
+          ]
+        ],
+        "estimated_total_time": 6974.4000000000015,
+        "critical_path": [
+          "service_66",
+          "service_34",
+          "service_15",
+          "service_2"
+        ],
+        "service_recovery_times": {
+          "service_15": 187.2,
+          "service_58": 330.0,
+          "service_28": 187.2,
+          "service_57": 330.0,
+          "service_31": 354.0,
+          "service_40": 354.0,
+          "service_44": 354.0,
+          "service_66": 381.6,
+          "service_2": 216.0,
+          "service_13": 187.2,
+          "service_64": 381.6,
+          "service_38": 354.0,
+          "service_69": 381.6,
+          "service_73": 381.6,
+          "service_16": 187.2,
+          "service_21": 187.2,
+          "service_53": 330.0,
+          "service_45": 354.0,
+          "service_22": 187.2,
+          "service_42": 354.0,
+          "service_47": 354.0,
+          "service_37": 354.0,
+          "service_10": 187.2,
+          "service_19": 187.2,
+          "service_26": 187.2,
+          "service_12": 187.2,
+          "service_18": 187.2,
+          "service_50": 330.0,
+          "service_59": 330.0,
+          "service_35": 354.0,
+          "service_24": 187.2,
+          "service_46": 354.0,
+          "service_49": 354.0,
+          "service_11": 187.2,
+          "service_55": 330.0,
+          "service_34": 354.0,
+          "service_51": 330.0,
+          "service_39": 354.0,
+          "service_61": 381.6,
+          "service_52": 330.0,
+          "service_68": 381.6,
+          "service_23": 187.2,
+          "service_29": 187.2,
+          "service_43": 354.0,
+          "service_14": 187.2,
+          "service_32": 354.0,
+          "service_41": 354.0,
+          "service_30": 354.0,
+          "service_60": 381.6,
+          "service_63": 381.6,
+          "service_74": 381.6,
+          "service_17": 187.2,
+          "service_65": 381.6,
+          "service_70": 381.6,
+          "service_67": 381.6,
+          "service_25": 187.2,
+          "service_62": 381.6,
+          "service_71": 381.6,
+          "service_54": 330.0,
+          "service_48": 354.0,
+          "service_72": 381.6,
+          "service_33": 354.0,
+          "service_27": 187.2,
+          "service_56": 330.0,
+          "service_36": 354.0,
+          "service_20": 187.2
+        }
+      },
+      "metrics": {
+        "impact_counts": {
+          "critical": 65,
+          "degraded": 0,
+          "minimal": 0
+        },
+        "cascade_metrics": {
+          "depth": 4,
+          "width": 30,
+          "total_affected": 65
+        },
+        "recovery_metrics": {
+          "total_services_to_recover": 66,
+          "parallel_groups": 23,
+          "critical_path_length": 4,
+          "estimated_total_time": 6974.4000000000015
+        },
+        "criticality_metrics": {
+          "avg_criticality_failed": 1.0,
+          "avg_criticality_affected": 0.7307692307692297,
+          "max_criticality_failed": 1.0,
+          "max_criticality_affected": 1.0
+        },
+        "impact_score": 79.5,
+        "total_affected_services": 65,
+        "total_failed_services": 1
+      },
+      "simulation_time": "2025-08-05T22:12:12.248961"
+    },
+    "benchmark_single_3": {
+      "failed_services": [
+        "service_3"
+      ],
+      "affected_services": {},
+      "cascade_path": [
+        [
+          "service_3"
+        ]
+      ],
+      "recovery_plan": {
+        "services": [
+          "service_3"
+        ],
+        "parallel_groups": [
+          [
+            "service_3"
+          ]
+        ],
+        "estimated_total_time": 216.0,
+        "critical_path": [
+          "service_3"
+        ],
+        "service_recovery_times": {
+          "service_3": 216.0
+        }
+      },
+      "metrics": {
+        "impact_counts": {
+          "critical": 0,
+          "degraded": 0,
+          "minimal": 0
+        },
+        "cascade_metrics": {
+          "depth": 1,
+          "width": 1,
+          "total_affected": 0
+        },
+        "recovery_metrics": {
+          "total_services_to_recover": 1,
+          "parallel_groups": 1,
+          "critical_path_length": 1,
+          "estimated_total_time": 216.0
+        },
+        "criticality_metrics": {
+          "avg_criticality_failed": 1.0,
+          "avg_criticality_affected": 0,
+          "max_criticality_failed": 1.0,
+          "max_criticality_affected": 0
+        },
+        "impact_score": 1.5,
+        "total_affected_services": 0,
+        "total_failed_services": 1
+      },
+      "simulation_time": "2025-08-05T22:12:12.255973"
+    },
+    "benchmark_single_4": {
+      "failed_services": [
+        "service_4"
+      ],
+      "affected_services": {},
+      "cascade_path": [
+        [
+          "service_4"
+        ]
+      ],
+      "recovery_plan": {
+        "services": [
+          "service_4"
+        ],
+        "parallel_groups": [
+          [
+            "service_4"
+          ]
+        ],
+        "estimated_total_time": 216.0,
+        "critical_path": [
+          "service_4"
+        ],
+        "service_recovery_times": {
+          "service_4": 216.0
+        }
+      },
+      "metrics": {
+        "impact_counts": {
+          "critical": 0,
+          "degraded": 0,
+          "minimal": 0
+        },
+        "cascade_metrics": {
+          "depth": 1,
+          "width": 1,
+          "total_affected": 0
+        },
+        "recovery_metrics": {
+          "total_services_to_recover": 1,
+          "parallel_groups": 1,
+          "critical_path_length": 1,
+          "estimated_total_time": 216.0
+        },
+        "criticality_metrics": {
+          "avg_criticality_failed": 1.0,
+          "avg_criticality_affected": 0,
+          "max_criticality_failed": 1.0,
+          "max_criticality_affected": 0
+        },
+        "impact_score": 1.5,
+        "total_affected_services": 0,
+        "total_failed_services": 1
+      },
+      "simulation_time": "2025-08-05T22:12:12.262972"
+    },
+    "benchmark_multi_0": {
+      "failed_services": [
+        "service_0",
+        "service_1",
+        "service_2"
+      ],
+      "affected_services": {
+        "service_15": "critical",
+        "service_28": "critical",
+        "service_13": "critical",
+        "service_23": "critical",
+        "service_20": "critical",
+        "service_29": "critical",
+        "service_16": "critical",
+        "service_21": "critical",
+        "service_14": "critical",
+        "service_22": "critical",
+        "service_10": "critical",
+        "service_19": "critical",
+        "service_26": "critical",
+        "service_12": "critical",
+        "service_18": "critical",
+        "service_17": "critical",
+        "service_24": "critical",
+        "service_25": "critical",
+        "service_27": "critical",
+        "service_11": "critical",
+        "service_58": "critical",
+        "service_57": "critical",
+        "service_34": "critical",
+        "service_31": "critical",
+        "service_40": "critical",
+        "service_44": "critical",
+        "service_51": "critical",
+        "service_39": "critical",
+        "service_52": "critical",
+        "service_38": "critical",
+        "service_43": "critical",
+        "service_53": "critical",
+        "service_45": "critical",
+        "service_32": "critical",
+        "service_42": "critical",
+        "service_41": "critical",
+        "service_30": "critical",
+        "service_47": "critical",
+        "service_37": "critical",
+        "service_50": "critical",
+        "service_59": "critical",
+        "service_35": "critical",
+        "service_46": "critical",
+        "service_54": "critical",
+        "service_48": "critical",
+        "service_49": "critical",
+        "service_33": "critical",
+        "service_56": "critical",
+        "service_36": "critical",
+        "service_55": "critical",
+        "service_60": "critical",
+        "service_63": "critical",
+        "service_74": "critical",
+        "service_66": "critical",
+        "service_61": "critical",
+        "service_70": "critical",
+        "service_68": "critical",
+        "service_67": "critical",
+        "service_62": "critical",
+        "service_64": "critical",
+        "service_69": "critical",
+        "service_72": "critical",
+        "service_73": "critical",
+        "service_71": "critical",
+        "service_65": "critical"
+      },
+      "cascade_path": [
+        [
+          "service_0",
+          "service_1",
+          "service_2"
+        ],
+        [
+          "service_15",
+          "service_28",
+          "service_13",
+          "service_23",
+          "service_20",
+          "service_29",
+          "service_16",
+          "service_21",
+          "service_14",
+          "service_22",
+          "service_10",
+          "service_19",
+          "service_26",
+          "service_12",
+          "service_18",
+          "service_17",
+          "service_24",
+          "service_25",
+          "service_27",
+          "service_11"
+        ],
+        [
+          "service_58",
+          "service_57",
+          "service_34",
+          "service_31",
+          "service_40",
+          "service_44",
+          "service_51",
+          "service_39",
+          "service_52",
+          "service_38",
+          "service_43",
+          "service_53",
+          "service_45",
+          "service_32",
+          "service_42",
+          "service_41",
+          "service_30",
+          "service_47",
+          "service_37",
+          "service_50",
+          "service_59",
+          "service_35",
+          "service_46",
+          "service_54",
+          "service_48",
+          "service_49",
+          "service_33",
+          "service_56",
+          "service_36",
+          "service_55"
+        ],
+        [
+          "service_60",
+          "service_63",
+          "service_74",
+          "service_66",
+          "service_61",
+          "service_70",
+          "service_68",
+          "service_67",
+          "service_62",
+          "service_64",
+          "service_69",
+          "service_72",
+          "service_73",
+          "service_71",
+          "service_65"
+        ]
+      ],
+      "recovery_plan": {
+        "services": [
+          "service_0",
+          "service_1",
+          "service_2",
+          "service_15",
+          "service_19",
+          "service_10",
+          "service_17",
+          "service_12",
+          "service_18",
+          "service_11",
+          "service_24",
+          "service_13",
+          "service_23",
+          "service_16",
+          "service_21",
+          "service_14",
+          "service_22",
+          "service_20",
+          "service_58",
+          "service_28",
+          "service_57",
+          "service_31",
+          "service_40",
+          "service_44",
+          "service_38",
+          "service_45",
+          "service_42",
+          "service_47",
+          "service_37",
+          "service_35",
+          "service_46",
+          "service_49",
+          "service_34",
+          "service_39",
+          "service_43",
+          "service_32",
+          "service_41",
+          "service_30",
+          "service_48",
+          "service_33",
+          "service_36",
+          "service_66",
+          "service_64",
+          "service_69",
+          "service_73",
+          "service_53",
+          "service_26",
+          "service_50",
+          "service_59",
+          "service_55",
+          "service_51",
+          "service_61",
+          "service_52",
+          "service_68",
+          "service_29",
+          "service_60",
+          "service_63",
+          "service_74",
+          "service_65",
+          "service_70",
+          "service_67",
+          "service_25",
+          "service_62",
+          "service_71",
+          "service_54",
+          "service_72",
+          "service_27",
+          "service_56"
+        ],
+        "parallel_groups": [
+          [
+            "service_2",
+            "service_1",
+            "service_0"
+          ],
+          [
+            "service_15",
+            "service_28",
+            "service_13"
+          ],
+          [
+            "service_16",
+            "service_21",
+            "service_22"
+          ],
+          [
+            "service_19",
+            "service_10",
+            "service_26"
+          ],
+          [
+            "service_12",
+            "service_18",
+            "service_24"
+          ],
+          [
+            "service_11",
+            "service_23",
+            "service_29"
+          ],
+          [
+            "service_14",
+            "service_17",
+            "service_25"
+          ],
+          [
+            "service_27",
+            "service_20"
+          ],
+          [
+            "service_58",
+            "service_57",
+            "service_31"
+          ],
+          [
+            "service_40",
+            "service_44",
+            "service_38"
+          ],
+          [
+            "service_45",
+            "service_53",
+            "service_42"
+          ],
+          [
+            "service_50",
+            "service_49",
+            "service_55"
+          ],
+          [
+            "service_34",
+            "service_51",
+            "service_39"
+          ],
+          [
+            "service_52",
+            "service_41",
+            "service_30"
+          ],
+          [
+            "service_54",
+            "service_33",
+            "service_56"
+          ],
+          [
+            "service_36",
+            "service_47",
+            "service_37"
+          ],
+          [
+            "service_59",
+            "service_35",
+            "service_46"
+          ],
+          [
+            "service_43",
+            "service_32",
+            "service_48"
+          ],
+          [
+            "service_66",
+            "service_69",
+            "service_61"
+          ],
+          [
+            "service_68",
+            "service_65",
+            "service_67"
+          ],
+          [
+            "service_72",
+            "service_64",
+            "service_73"
+          ],
+          [
+            "service_74",
+            "service_60",
+            "service_63"
+          ],
+          [
+            "service_70",
+            "service_62",
+            "service_71"
+          ]
+        ],
+        "estimated_total_time": 6974.4000000000015,
+        "critical_path": [
+          "service_66",
+          "service_34",
+          "service_15",
+          "service_0"
+        ],
+        "service_recovery_times": {
+          "service_15": 187.2,
+          "service_58": 330.0,
+          "service_28": 187.2,
+          "service_57": 330.0,
+          "service_31": 354.0,
+          "service_40": 354.0,
+          "service_44": 354.0,
+          "service_66": 381.6,
+          "service_2": 216.0,
+          "service_13": 187.2,
+          "service_64": 381.6,
+          "service_38": 354.0,
+          "service_69": 381.6,
+          "service_1": 216.0,
+          "service_73": 381.6,
+          "service_16": 187.2,
+          "service_21": 187.2,
+          "service_53": 330.0,
+          "service_45": 354.0,
+          "service_22": 187.2,
+          "service_42": 354.0,
+          "service_47": 354.0,
+          "service_37": 354.0,
+          "service_10": 187.2,
+          "service_19": 187.2,
+          "service_26": 187.2,
+          "service_12": 187.2,
+          "service_18": 187.2,
+          "service_50": 330.0,
+          "service_59": 330.0,
+          "service_35": 354.0,
+          "service_24": 187.2,
+          "service_46": 354.0,
+          "service_49": 354.0,
+          "service_11": 187.2,
+          "service_55": 330.0,
+          "service_34": 354.0,
+          "service_51": 330.0,
+          "service_39": 354.0,
+          "service_61": 381.6,
+          "service_52": 330.0,
+          "service_68": 381.6,
+          "service_23": 187.2,
+          "service_29": 187.2,
+          "service_43": 354.0,
+          "service_14": 187.2,
+          "service_32": 354.0,
+          "service_41": 354.0,
+          "service_30": 354.0,
+          "service_60": 381.6,
+          "service_63": 381.6,
+          "service_74": 381.6,
+          "service_17": 187.2,
+          "service_65": 381.6,
+          "service_70": 381.6,
+          "service_0": 216.0,
+          "service_67": 381.6,
+          "service_25": 187.2,
+          "service_62": 381.6,
+          "service_71": 381.6,
+          "service_54": 330.0,
+          "service_48": 354.0,
+          "service_72": 381.6,
+          "service_33": 354.0,
+          "service_27": 187.2,
+          "service_56": 330.0,
+          "service_36": 354.0,
+          "service_20": 187.2
+        }
+      },
+      "metrics": {
+        "impact_counts": {
+          "critical": 65,
+          "degraded": 0,
+          "minimal": 0
+        },
+        "cascade_metrics": {
+          "depth": 4,
+          "width": 30,
+          "total_affected": 65
+        },
+        "recovery_metrics": {
+          "total_services_to_recover": 68,
+          "parallel_groups": 23,
+          "critical_path_length": 4,
+          "estimated_total_time": 6974.4000000000015
+        },
+        "criticality_metrics": {
+          "avg_criticality_failed": 1.0,
+          "avg_criticality_affected": 0.7307692307692297,
+          "max_criticality_failed": 1.0,
+          "max_criticality_affected": 1.0
+        },
+        "impact_score": 82.5,
+        "total_affected_services": 65,
+        "total_failed_services": 3
+      },
+      "simulation_time": "2025-08-05T22:12:12.274976"
+    },
+    "benchmark_multi_1": {
+      "failed_services": [
+        "service_2",
+        "service_3",
+        "service_4"
+      ],
+      "affected_services": {
+        "service_15": "critical",
+        "service_28": "critical",
+        "service_13": "critical",
+        "service_23": "critical",
+        "service_20": "critical",
+        "service_29": "critical",
+        "service_16": "critical",
+        "service_21": "critical",
+        "service_14": "critical",
+        "service_22": "critical",
+        "service_10": "critical",
+        "service_19": "critical",
+        "service_26": "critical",
+        "service_12": "critical",
+        "service_18": "critical",
+        "service_17": "critical",
+        "service_24": "critical",
+        "service_25": "critical",
+        "service_27": "critical",
+        "service_11": "critical",
+        "service_58": "critical",
+        "service_57": "critical",
+        "service_34": "critical",
+        "service_31": "critical",
+        "service_40": "critical",
+        "service_44": "critical",
+        "service_51": "critical",
+        "service_39": "critical",
+        "service_52": "critical",
+        "service_38": "critical",
+        "service_43": "critical",
+        "service_53": "critical",
+        "service_45": "critical",
+        "service_32": "critical",
+        "service_42": "critical",
+        "service_41": "critical",
+        "service_30": "critical",
+        "service_47": "critical",
+        "service_37": "critical",
+        "service_50": "critical",
+        "service_59": "critical",
+        "service_35": "critical",
+        "service_46": "critical",
+        "service_54": "critical",
+        "service_48": "critical",
+        "service_49": "critical",
+        "service_33": "critical",
+        "service_56": "critical",
+        "service_36": "critical",
+        "service_55": "critical",
+        "service_60": "critical",
+        "service_63": "critical",
+        "service_74": "critical",
+        "service_66": "critical",
+        "service_61": "critical",
+        "service_70": "critical",
+        "service_68": "critical",
+        "service_67": "critical",
+        "service_62": "critical",
+        "service_64": "critical",
+        "service_69": "critical",
+        "service_72": "critical",
+        "service_73": "critical",
+        "service_71": "critical",
+        "service_65": "critical"
+      },
+      "cascade_path": [
+        [
+          "service_2",
+          "service_3",
+          "service_4"
+        ],
+        [
+          "service_15",
+          "service_28",
+          "service_13",
+          "service_23",
+          "service_20",
+          "service_29",
+          "service_16",
+          "service_21",
+          "service_14",
+          "service_22",
+          "service_10",
+          "service_19",
+          "service_26",
+          "service_12",
+          "service_18",
+          "service_17",
+          "service_24",
+          "service_25",
+          "service_27",
+          "service_11"
+        ],
+        [
+          "service_58",
+          "service_57",
+          "service_34",
+          "service_31",
+          "service_40",
+          "service_44",
+          "service_51",
+          "service_39",
+          "service_52",
+          "service_38",
+          "service_43",
+          "service_53",
+          "service_45",
+          "service_32",
+          "service_42",
+          "service_41",
+          "service_30",
+          "service_47",
+          "service_37",
+          "service_50",
+          "service_59",
+          "service_35",
+          "service_46",
+          "service_54",
+          "service_48",
+          "service_49",
+          "service_33",
+          "service_56",
+          "service_36",
+          "service_55"
+        ],
+        [
+          "service_60",
+          "service_63",
+          "service_74",
+          "service_66",
+          "service_61",
+          "service_70",
+          "service_68",
+          "service_67",
+          "service_62",
+          "service_64",
+          "service_69",
+          "service_72",
+          "service_73",
+          "service_71",
+          "service_65"
+        ]
+      ],
+      "recovery_plan": {
+        "services": [
+          "service_2",
+          "service_15",
+          "service_19",
+          "service_10",
+          "service_17",
+          "service_12",
+          "service_18",
+          "service_11",
+          "service_24",
+          "service_13",
+          "service_23",
+          "service_16",
+          "service_21",
+          "service_14",
+          "service_22",
+          "service_20",
+          "service_58",
+          "service_28",
+          "service_57",
+          "service_31",
+          "service_40",
+          "service_44",
+          "service_38",
+          "service_45",
+          "service_42",
+          "service_47",
+          "service_37",
+          "service_35",
+          "service_46",
+          "service_49",
+          "service_34",
+          "service_39",
+          "service_43",
+          "service_32",
+          "service_41",
+          "service_30",
+          "service_48",
+          "service_33",
+          "service_36",
+          "service_66",
+          "service_64",
+          "service_69",
+          "service_73",
+          "service_53",
+          "service_26",
+          "service_50",
+          "service_59",
+          "service_55",
+          "service_51",
+          "service_4",
+          "service_61",
+          "service_52",
+          "service_3",
+          "service_68",
+          "service_29",
+          "service_60",
+          "service_63",
+          "service_74",
+          "service_65",
+          "service_70",
+          "service_67",
+          "service_25",
+          "service_62",
+          "service_71",
+          "service_54",
+          "service_72",
+          "service_27",
+          "service_56"
+        ],
+        "parallel_groups": [
+          [
+            "service_2",
+            "service_4",
+            "service_3"
+          ],
+          [
+            "service_15",
+            "service_28",
+            "service_13"
+          ],
+          [
+            "service_16",
+            "service_21",
+            "service_22"
+          ],
+          [
+            "service_10",
+            "service_19",
+            "service_26"
+          ],
+          [
+            "service_12",
+            "service_18",
+            "service_24"
+          ],
+          [
+            "service_11",
+            "service_23",
+            "service_29"
+          ],
+          [
+            "service_14",
+            "service_17",
+            "service_25"
+          ],
+          [
+            "service_27",
+            "service_20"
+          ],
+          [
+            "service_58",
+            "service_57",
+            "service_31"
+          ],
+          [
+            "service_40",
+            "service_44",
+            "service_38"
+          ],
+          [
+            "service_45",
+            "service_53",
+            "service_42"
+          ],
+          [
+            "service_50",
+            "service_49",
+            "service_55"
+          ],
+          [
+            "service_34",
+            "service_51",
+            "service_39"
+          ],
+          [
+            "service_52",
+            "service_41",
+            "service_30"
+          ],
+          [
+            "service_54",
+            "service_33",
+            "service_56"
+          ],
+          [
+            "service_36",
+            "service_47",
+            "service_37"
+          ],
+          [
+            "service_59",
+            "service_35",
+            "service_46"
+          ],
+          [
+            "service_43",
+            "service_32",
+            "service_48"
+          ],
+          [
+            "service_66",
+            "service_69",
+            "service_61"
+          ],
+          [
+            "service_68",
+            "service_65",
+            "service_67"
+          ],
+          [
+            "service_72",
+            "service_64",
+            "service_73"
+          ],
+          [
+            "service_74",
+            "service_60",
+            "service_63"
+          ],
+          [
+            "service_70",
+            "service_62",
+            "service_71"
+          ]
+        ],
+        "estimated_total_time": 6974.4000000000015,
+        "critical_path": [
+          "service_66",
+          "service_34",
+          "service_15",
+          "service_2"
+        ],
+        "service_recovery_times": {
+          "service_15": 187.2,
+          "service_58": 330.0,
+          "service_28": 187.2,
+          "service_57": 330.0,
+          "service_31": 354.0,
+          "service_40": 354.0,
+          "service_44": 354.0,
+          "service_66": 381.6,
+          "service_2": 216.0,
+          "service_13": 187.2,
+          "service_64": 381.6,
+          "service_38": 354.0,
+          "service_69": 381.6,
+          "service_73": 381.6,
+          "service_16": 187.2,
+          "service_21": 187.2,
+          "service_53": 330.0,
+          "service_45": 354.0,
+          "service_22": 187.2,
+          "service_42": 354.0,
+          "service_47": 354.0,
+          "service_37": 354.0,
+          "service_10": 187.2,
+          "service_19": 187.2,
+          "service_26": 187.2,
+          "service_12": 187.2,
+          "service_18": 187.2,
+          "service_50": 330.0,
+          "service_59": 330.0,
+          "service_35": 354.0,
+          "service_24": 187.2,
+          "service_46": 354.0,
+          "service_49": 354.0,
+          "service_11": 187.2,
+          "service_55": 330.0,
+          "service_34": 354.0,
+          "service_51": 330.0,
+          "service_4": 216.0,
+          "service_39": 354.0,
+          "service_61": 381.6,
+          "service_52": 330.0,
+          "service_3": 216.0,
+          "service_68": 381.6,
+          "service_23": 187.2,
+          "service_29": 187.2,
+          "service_43": 354.0,
+          "service_14": 187.2,
+          "service_32": 354.0,
+          "service_41": 354.0,
+          "service_30": 354.0,
+          "service_60": 381.6,
+          "service_63": 381.6,
+          "service_74": 381.6,
+          "service_17": 187.2,
+          "service_65": 381.6,
+          "service_70": 381.6,
+          "service_67": 381.6,
+          "service_25": 187.2,
+          "service_62": 381.6,
+          "service_71": 381.6,
+          "service_54": 330.0,
+          "service_48": 354.0,
+          "service_72": 381.6,
+          "service_33": 354.0,
+          "service_27": 187.2,
+          "service_56": 330.0,
+          "service_36": 354.0,
+          "service_20": 187.2
+        }
+      },
+      "metrics": {
+        "impact_counts": {
+          "critical": 65,
+          "degraded": 0,
+          "minimal": 0
+        },
+        "cascade_metrics": {
+          "depth": 4,
+          "width": 30,
+          "total_affected": 65
+        },
+        "recovery_metrics": {
+          "total_services_to_recover": 68,
+          "parallel_groups": 23,
+          "critical_path_length": 4,
+          "estimated_total_time": 6974.4000000000015
+        },
+        "criticality_metrics": {
+          "avg_criticality_failed": 1.0,
+          "avg_criticality_affected": 0.7307692307692297,
+          "max_criticality_failed": 1.0,
+          "max_criticality_affected": 1.0
+        },
+        "impact_score": 82.5,
+        "total_affected_services": 65,
+        "total_failed_services": 3
+      },
+      "simulation_time": "2025-08-05T22:12:12.286495"
+    },
+    "benchmark_multi_2": {
+      "failed_services": [
+        "service_4",
+        "service_5",
+        "service_6"
+      ],
+      "affected_services": {},
+      "cascade_path": [
+        [
+          "service_4",
+          "service_5",
+          "service_6"
+        ]
+      ],
+      "recovery_plan": {
+        "services": [
+          "service_4",
+          "service_6",
+          "service_5"
+        ],
+        "parallel_groups": [
+          [
+            "service_4",
+            "service_6",
+            "service_5"
+          ]
+        ],
+        "estimated_total_time": 216.0,
+        "critical_path": [
+          "service_4"
+        ],
+        "service_recovery_times": {
+          "service_4": 216.0,
+          "service_6": 216.0,
+          "service_5": 216.0
+        }
+      },
+      "metrics": {
+        "impact_counts": {
+          "critical": 0,
+          "degraded": 0,
+          "minimal": 0
+        },
+        "cascade_metrics": {
+          "depth": 1,
+          "width": 3,
+          "total_affected": 0
+        },
+        "recovery_metrics": {
+          "total_services_to_recover": 3,
+          "parallel_groups": 1,
+          "critical_path_length": 1,
+          "estimated_total_time": 216.0
+        },
+        "criticality_metrics": {
+          "avg_criticality_failed": 1.0,
+          "avg_criticality_affected": 0,
+          "max_criticality_failed": 1.0,
+          "max_criticality_affected": 0
+        },
+        "impact_score": 4.5,
+        "total_affected_services": 0,
+        "total_failed_services": 3
+      },
+      "simulation_time": "2025-08-05T22:12:12.295000"
+    },
+    "perf_test_1": {
+      "failed_services": [
+        "service_0"
+      ],
+      "affected_services": {
+        "service_15": "critical",
+        "service_28": "critical",
+        "service_13": "critical",
+        "service_23": "critical",
+        "service_20": "critical",
+        "service_29": "critical",
+        "service_16": "critical",
+        "service_21": "critical",
+        "service_14": "critical",
+        "service_22": "critical",
+        "service_10": "critical",
+        "service_19": "critical",
+        "service_26": "critical",
+        "service_12": "critical",
+        "service_18": "critical",
+        "service_17": "critical",
+        "service_24": "critical",
+        "service_25": "critical",
+        "service_27": "critical",
+        "service_11": "critical",
+        "service_34": "critical",
+        "service_31": "critical",
+        "service_40": "critical",
+        "service_44": "critical",
+        "service_39": "critical",
+        "service_38": "critical",
+        "service_43": "critical",
+        "service_45": "critical",
+        "service_32": "critical",
+        "service_42": "critical",
+        "service_41": "critical",
+        "service_30": "critical",
+        "service_47": "critical",
+        "service_37": "critical",
+        "service_35": "critical",
+        "service_46": "critical",
+        "service_48": "critical",
+        "service_49": "critical",
+        "service_33": "critical",
+        "service_36": "critical"
+      },
+      "cascade_path": [
+        [
+          "service_0"
+        ],
+        [
+          "service_15",
+          "service_28",
+          "service_13",
+          "service_23",
+          "service_20",
+          "service_29",
+          "service_16",
+          "service_21",
+          "service_14",
+          "service_22",
+          "service_10",
+          "service_19",
+          "service_26",
+          "service_12",
+          "service_18",
+          "service_17",
+          "service_24",
+          "service_25",
+          "service_27",
+          "service_11"
+        ],
+        [
+          "service_34",
+          "service_31",
+          "service_40",
+          "service_44",
+          "service_39",
+          "service_38",
+          "service_43",
+          "service_45",
+          "service_32",
+          "service_42",
+          "service_41",
+          "service_30",
+          "service_47",
+          "service_37",
+          "service_35",
+          "service_46",
+          "service_48",
+          "service_49",
+          "service_33",
+          "service_36"
+        ]
+      ],
+      "recovery_plan": {
+        "services": [
+          "service_0",
+          "service_15",
+          "service_28",
+          "service_19",
+          "service_10",
+          "service_17",
+          "service_12",
+          "service_18",
+          "service_11",
+          "service_24",
+          "service_13",
+          "service_23",
+          "service_16",
+          "service_21",
+          "service_14",
+          "service_22",
+          "service_20",
+          "service_31",
+          "service_40",
+          "service_44",
+          "service_38",
+          "service_45",
+          "service_42",
+          "service_47",
+          "service_37",
+          "service_26",
+          "service_35",
+          "service_46",
+          "service_49",
+          "service_34",
+          "service_39",
+          "service_29",
+          "service_43",
+          "service_32",
+          "service_41",
+          "service_30",
+          "service_25",
+          "service_48",
+          "service_33",
+          "service_27",
+          "service_36"
+        ],
+        "parallel_groups": [
+          [
+            "service_0"
+          ],
+          [
+            "service_15",
+            "service_28",
+            "service_13"
+          ],
+          [
+            "service_16",
+            "service_21",
+            "service_22"
+          ],
+          [
+            "service_19",
+            "service_10",
+            "service_26"
+          ],
+          [
+            "service_12",
+            "service_18",
+            "service_24"
+          ],
+          [
+            "service_11",
+            "service_23",
+            "service_29"
+          ],
+          [
+            "service_14",
+            "service_17",
+            "service_25"
+          ],
+          [
+            "service_27",
+            "service_20"
+          ],
+          [
+            "service_31",
+            "service_40",
+            "service_44"
+          ],
+          [
+            "service_38",
+            "service_45",
+            "service_42"
+          ],
+          [
+            "service_47",
+            "service_37",
+            "service_35"
+          ],
+          [
+            "service_46",
+            "service_49",
+            "service_34"
+          ],
+          [
+            "service_39",
+            "service_43",
+            "service_32"
+          ],
+          [
+            "service_41",
+            "service_30",
+            "service_48"
+          ],
+          [
+            "service_33",
+            "service_36"
+          ]
+        ],
+        "estimated_total_time": 3836.4,
+        "critical_path": [
+          "service_31",
+          "service_15",
+          "service_0"
+        ],
+        "service_recovery_times": {
+          "service_15": 187.2,
+          "service_28": 187.2,
+          "service_31": 330.0,
+          "service_40": 330.0,
+          "service_44": 330.0,
+          "service_13": 187.2,
+          "service_38": 330.0,
+          "service_16": 187.2,
+          "service_21": 187.2,
+          "service_45": 330.0,
+          "service_22": 187.2,
+          "service_42": 330.0,
+          "service_47": 330.0,
+          "service_37": 330.0,
+          "service_10": 187.2,
+          "service_19": 187.2,
+          "service_26": 187.2,
+          "service_12": 187.2,
+          "service_18": 187.2,
+          "service_35": 330.0,
+          "service_24": 187.2,
+          "service_46": 330.0,
+          "service_49": 330.0,
+          "service_11": 187.2,
+          "service_34": 330.0,
+          "service_39": 330.0,
+          "service_23": 187.2,
+          "service_29": 187.2,
+          "service_43": 330.0,
+          "service_14": 187.2,
+          "service_32": 330.0,
+          "service_41": 330.0,
+          "service_30": 330.0,
+          "service_17": 187.2,
+          "service_0": 216.0,
+          "service_25": 187.2,
+          "service_48": 330.0,
+          "service_33": 330.0,
+          "service_27": 187.2,
+          "service_36": 330.0,
+          "service_20": 187.2
+        }
+      },
+      "metrics": {
+        "impact_counts": {
+          "critical": 40,
+          "degraded": 0,
+          "minimal": 0
+        },
+        "cascade_metrics": {
+          "depth": 3,
+          "width": 20,
+          "total_affected": 40
+        },
+        "recovery_metrics": {
+          "total_services_to_recover": 41,
+          "parallel_groups": 15,
+          "critical_path_length": 3,
+          "estimated_total_time": 3836.4
+        },
+        "criticality_metrics": {
+          "avg_criticality_failed": 1.0,
+          "avg_criticality_affected": 0.75,
+          "max_criticality_failed": 1.0,
+          "max_criticality_affected": 1.0
+        },
+        "impact_score": 49.5,
+        "total_affected_services": 40,
+        "total_failed_services": 1
+      },
+      "simulation_time": "2025-08-05T22:12:10.358176"
+    },
+    "perf_test_5": {
+      "failed_services": [
+        "service_0",
+        "service_1",
+        "service_2",
+        "service_3",
+        "service_4"
+      ],
+      "affected_services": {
+        "service_15": "critical",
+        "service_28": "critical",
+        "service_13": "critical",
+        "service_23": "critical",
+        "service_20": "critical",
+        "service_29": "critical",
+        "service_16": "critical",
+        "service_21": "critical",
+        "service_14": "critical",
+        "service_22": "critical",
+        "service_10": "critical",
+        "service_19": "critical",
+        "service_26": "critical",
+        "service_12": "critical",
+        "service_18": "critical",
+        "service_17": "critical",
+        "service_24": "critical",
+        "service_25": "critical",
+        "service_27": "critical",
+        "service_11": "critical",
+        "service_34": "critical",
+        "service_31": "critical",
+        "service_40": "critical",
+        "service_44": "critical",
+        "service_39": "critical",
+        "service_38": "critical",
+        "service_43": "critical",
+        "service_45": "critical",
+        "service_32": "critical",
+        "service_42": "critical",
+        "service_41": "critical",
+        "service_30": "critical",
+        "service_47": "critical",
+        "service_37": "critical",
+        "service_35": "critical",
+        "service_46": "critical",
+        "service_48": "critical",
+        "service_49": "critical",
+        "service_33": "critical",
+        "service_36": "critical"
+      },
+      "cascade_path": [
+        [
+          "service_0",
+          "service_1",
+          "service_2",
+          "service_3",
+          "service_4"
+        ],
+        [
+          "service_15",
+          "service_28",
+          "service_13",
+          "service_23",
+          "service_20",
+          "service_29",
+          "service_16",
+          "service_21",
+          "service_14",
+          "service_22",
+          "service_10",
+          "service_19",
+          "service_26",
+          "service_12",
+          "service_18",
+          "service_17",
+          "service_24",
+          "service_25",
+          "service_27",
+          "service_11"
+        ],
+        [
+          "service_34",
+          "service_31",
+          "service_40",
+          "service_44",
+          "service_39",
+          "service_38",
+          "service_43",
+          "service_45",
+          "service_32",
+          "service_42",
+          "service_41",
+          "service_30",
+          "service_47",
+          "service_37",
+          "service_35",
+          "service_46",
+          "service_48",
+          "service_49",
+          "service_33",
+          "service_36"
+        ]
+      ],
+      "recovery_plan": {
+        "services": [
+          "service_0",
+          "service_1",
+          "service_2",
+          "service_15",
+          "service_28",
+          "service_19",
+          "service_10",
+          "service_17",
+          "service_12",
+          "service_18",
+          "service_11",
+          "service_24",
+          "service_13",
+          "service_23",
+          "service_16",
+          "service_21",
+          "service_14",
+          "service_22",
+          "service_20",
+          "service_31",
+          "service_40",
+          "service_44",
+          "service_38",
+          "service_45",
+          "service_42",
+          "service_47",
+          "service_37",
+          "service_26",
+          "service_35",
+          "service_46",
+          "service_49",
+          "service_34",
+          "service_4",
+          "service_39",
+          "service_3",
+          "service_29",
+          "service_43",
+          "service_32",
+          "service_41",
+          "service_30",
+          "service_25",
+          "service_48",
+          "service_33",
+          "service_27",
+          "service_36"
+        ],
+        "parallel_groups": [
+          [
+            "service_2",
+            "service_1",
+            "service_4"
+          ],
+          [
+            "service_3",
+            "service_0"
+          ],
+          [
+            "service_15",
+            "service_28",
+            "service_13"
+          ],
+          [
+            "service_16",
+            "service_21",
+            "service_22"
+          ],
+          [
+            "service_19",
+            "service_10",
+            "service_26"
+          ],
+          [
+            "service_12",
+            "service_18",
+            "service_24"
+          ],
+          [
+            "service_11",
+            "service_23",
+            "service_29"
+          ],
+          [
+            "service_14",
+            "service_17",
+            "service_25"
+          ],
+          [
+            "service_27",
+            "service_20"
+          ],
+          [
+            "service_31",
+            "service_40",
+            "service_44"
+          ],
+          [
+            "service_38",
+            "service_45",
+            "service_42"
+          ],
+          [
+            "service_47",
+            "service_37",
+            "service_35"
+          ],
+          [
+            "service_34",
+            "service_39",
+            "service_43"
+          ],
+          [
+            "service_32",
+            "service_41",
+            "service_30"
+          ],
+          [
+            "service_46",
+            "service_48",
+            "service_49"
+          ],
+          [
+            "service_33",
+            "service_36"
+          ]
+        ],
+        "estimated_total_time": 4052.4000000000005,
+        "critical_path": [
+          "service_31",
+          "service_15",
+          "service_0"
+        ],
+        "service_recovery_times": {
+          "service_15": 187.2,
+          "service_28": 187.2,
+          "service_31": 330.0,
+          "service_40": 330.0,
+          "service_44": 330.0,
+          "service_2": 216.0,
+          "service_13": 187.2,
+          "service_38": 330.0,
+          "service_1": 216.0,
+          "service_16": 187.2,
+          "service_21": 187.2,
+          "service_45": 330.0,
+          "service_22": 187.2,
+          "service_42": 330.0,
+          "service_47": 330.0,
+          "service_37": 330.0,
+          "service_10": 187.2,
+          "service_19": 187.2,
+          "service_26": 187.2,
+          "service_12": 187.2,
+          "service_18": 187.2,
+          "service_35": 330.0,
+          "service_24": 187.2,
+          "service_46": 330.0,
+          "service_49": 330.0,
+          "service_11": 187.2,
+          "service_34": 330.0,
+          "service_4": 216.0,
+          "service_39": 330.0,
+          "service_3": 216.0,
+          "service_23": 187.2,
+          "service_29": 187.2,
+          "service_43": 330.0,
+          "service_14": 187.2,
+          "service_32": 330.0,
+          "service_41": 330.0,
+          "service_30": 330.0,
+          "service_17": 187.2,
+          "service_0": 216.0,
+          "service_25": 187.2,
+          "service_48": 330.0,
+          "service_33": 330.0,
+          "service_27": 187.2,
+          "service_36": 330.0,
+          "service_20": 187.2
+        }
+      },
+      "metrics": {
+        "impact_counts": {
+          "critical": 40,
+          "degraded": 0,
+          "minimal": 0
+        },
+        "cascade_metrics": {
+          "depth": 3,
+          "width": 20,
+          "total_affected": 40
+        },
+        "recovery_metrics": {
+          "total_services_to_recover": 45,
+          "parallel_groups": 16,
+          "critical_path_length": 3,
+          "estimated_total_time": 4052.4000000000005
+        },
+        "criticality_metrics": {
+          "avg_criticality_failed": 1.0,
+          "avg_criticality_affected": 0.75,
+          "max_criticality_failed": 1.0,
+          "max_criticality_affected": 1.0
+        },
+        "impact_score": 55.5,
+        "total_affected_services": 40,
+        "total_failed_services": 5
+      },
+      "simulation_time": "2025-08-05T22:12:10.363683"
+    },
+    "perf_test_10": {
+      "failed_services": [
+        "service_0",
+        "service_1",
+        "service_2",
+        "service_3",
+        "service_4",
+        "service_5",
+        "service_6",
+        "service_7",
+        "service_8",
+        "service_9"
+      ],
+      "affected_services": {
+        "service_15": "critical",
+        "service_28": "critical",
+        "service_13": "critical",
+        "service_23": "critical",
+        "service_20": "critical",
+        "service_29": "critical",
+        "service_16": "critical",
+        "service_21": "critical",
+        "service_14": "critical",
+        "service_22": "critical",
+        "service_10": "critical",
+        "service_19": "critical",
+        "service_26": "critical",
+        "service_12": "critical",
+        "service_18": "critical",
+        "service_17": "critical",
+        "service_24": "critical",
+        "service_25": "critical",
+        "service_27": "critical",
+        "service_11": "critical",
+        "service_34": "critical",
+        "service_31": "critical",
+        "service_40": "critical",
+        "service_44": "critical",
+        "service_39": "critical",
+        "service_38": "critical",
+        "service_43": "critical",
+        "service_45": "critical",
+        "service_32": "critical",
+        "service_42": "critical",
+        "service_41": "critical",
+        "service_30": "critical",
+        "service_47": "critical",
+        "service_37": "critical",
+        "service_35": "critical",
+        "service_46": "critical",
+        "service_48": "critical",
+        "service_49": "critical",
+        "service_33": "critical",
+        "service_36": "critical"
+      },
+      "cascade_path": [
+        [
+          "service_0",
+          "service_1",
+          "service_2",
+          "service_3",
+          "service_4",
+          "service_5",
+          "service_6",
+          "service_7",
+          "service_8",
+          "service_9"
+        ],
+        [
+          "service_15",
+          "service_28",
+          "service_13",
+          "service_23",
+          "service_20",
+          "service_29",
+          "service_16",
+          "service_21",
+          "service_14",
+          "service_22",
+          "service_10",
+          "service_19",
+          "service_26",
+          "service_12",
+          "service_18",
+          "service_17",
+          "service_24",
+          "service_25",
+          "service_27",
+          "service_11"
+        ],
+        [
+          "service_34",
+          "service_31",
+          "service_40",
+          "service_44",
+          "service_39",
+          "service_38",
+          "service_43",
+          "service_45",
+          "service_32",
+          "service_42",
+          "service_41",
+          "service_30",
+          "service_47",
+          "service_37",
+          "service_35",
+          "service_46",
+          "service_48",
+          "service_49",
+          "service_33",
+          "service_36"
+        ]
+      ],
+      "recovery_plan": {
+        "services": [
+          "service_0",
+          "service_1",
+          "service_2",
+          "service_15",
+          "service_28",
+          "service_19",
+          "service_10",
+          "service_17",
+          "service_12",
+          "service_18",
+          "service_11",
+          "service_24",
+          "service_13",
+          "service_23",
+          "service_16",
+          "service_21",
+          "service_14",
+          "service_22",
+          "service_20",
+          "service_31",
+          "service_40",
+          "service_44",
+          "service_38",
+          "service_45",
+          "service_42",
+          "service_47",
+          "service_37",
+          "service_26",
+          "service_35",
+          "service_46",
+          "service_49",
+          "service_7",
+          "service_34",
+          "service_4",
+          "service_39",
+          "service_3",
+          "service_29",
+          "service_43",
+          "service_9",
+          "service_32",
+          "service_41",
+          "service_30",
+          "service_25",
+          "service_36",
+          "service_6",
+          "service_48",
+          "service_8",
+          "service_33",
+          "service_27",
+          "service_5"
+        ],
+        "parallel_groups": [
+          [
+            "service_2",
+            "service_1",
+            "service_7"
+          ],
+          [
+            "service_4",
+            "service_3",
+            "service_9"
+          ],
+          [
+            "service_0",
+            "service_6",
+            "service_8"
+          ],
+          [
+            "service_15",
+            "service_28",
+            "service_13"
+          ],
+          [
+            "service_16",
+            "service_21",
+            "service_22"
+          ],
+          [
+            "service_19",
+            "service_10",
+            "service_26"
+          ],
+          [
+            "service_12",
+            "service_18",
+            "service_24"
+          ],
+          [
+            "service_11",
+            "service_23",
+            "service_29"
+          ],
+          [
+            "service_14",
+            "service_17",
+            "service_25"
+          ],
+          [
+            "service_27",
+            "service_5",
+            "service_20"
+          ],
+          [
+            "service_31",
+            "service_40",
+            "service_44"
+          ],
+          [
+            "service_38",
+            "service_45",
+            "service_42"
+          ],
+          [
+            "service_47",
+            "service_37",
+            "service_35"
+          ],
+          [
+            "service_46",
+            "service_49",
+            "service_34"
+          ],
+          [
+            "service_39",
+            "service_43",
+            "service_32"
+          ],
+          [
+            "service_41",
+            "service_30",
+            "service_48"
+          ],
+          [
+            "service_33",
+            "service_36"
+          ]
+        ],
+        "estimated_total_time": 4297.200000000001,
+        "critical_path": [
+          "service_31",
+          "service_15",
+          "service_0"
+        ],
+        "service_recovery_times": {
+          "service_15": 187.2,
+          "service_28": 187.2,
+          "service_31": 330.0,
+          "service_40": 330.0,
+          "service_44": 330.0,
+          "service_2": 216.0,
+          "service_13": 187.2,
+          "service_38": 330.0,
+          "service_1": 216.0,
+          "service_16": 187.2,
+          "service_21": 187.2,
+          "service_45": 330.0,
+          "service_22": 187.2,
+          "service_42": 330.0,
+          "service_47": 330.0,
+          "service_37": 330.0,
+          "service_10": 187.2,
+          "service_19": 187.2,
+          "service_26": 187.2,
+          "service_12": 187.2,
+          "service_18": 187.2,
+          "service_35": 330.0,
+          "service_24": 187.2,
+          "service_46": 330.0,
+          "service_49": 330.0,
+          "service_11": 187.2,
+          "service_7": 216.0,
+          "service_34": 330.0,
+          "service_4": 216.0,
+          "service_39": 330.0,
+          "service_3": 216.0,
+          "service_23": 187.2,
+          "service_29": 187.2,
+          "service_43": 330.0,
+          "service_9": 216.0,
+          "service_14": 187.2,
+          "service_32": 330.0,
+          "service_41": 330.0,
+          "service_30": 330.0,
+          "service_17": 187.2,
+          "service_0": 216.0,
+          "service_25": 187.2,
+          "service_36": 330.0,
+          "service_6": 216.0,
+          "service_48": 330.0,
+          "service_8": 216.0,
+          "service_33": 330.0,
+          "service_27": 187.2,
+          "service_5": 216.0,
+          "service_20": 187.2
+        }
+      },
+      "metrics": {
+        "impact_counts": {
+          "critical": 40,
+          "degraded": 0,
+          "minimal": 0
+        },
+        "cascade_metrics": {
+          "depth": 3,
+          "width": 20,
+          "total_affected": 40
+        },
+        "recovery_metrics": {
+          "total_services_to_recover": 50,
+          "parallel_groups": 17,
+          "critical_path_length": 3,
+          "estimated_total_time": 4297.200000000001
+        },
+        "criticality_metrics": {
+          "avg_criticality_failed": 1.0,
+          "avg_criticality_affected": 0.75,
+          "max_criticality_failed": 1.0,
+          "max_criticality_affected": 1.0
+        },
+        "impact_score": 63.0,
+        "total_affected_services": 40,
+        "total_failed_services": 10
+      },
+      "simulation_time": "2025-08-05T22:12:10.371758"
+    },
+    "perf_test_15": {
+      "failed_services": [
+        "service_0",
+        "service_1",
+        "service_2",
+        "service_3",
+        "service_4",
+        "service_5",
+        "service_6",
+        "service_7",
+        "service_8",
+        "service_9",
+        "service_10",
+        "service_11",
+        "service_12",
+        "service_13",
+        "service_14"
+      ],
+      "affected_services": {
+        "service_15": "critical",
+        "service_28": "critical",
+        "service_23": "critical",
+        "service_20": "critical",
+        "service_29": "critical",
+        "service_16": "critical",
+        "service_21": "critical",
+        "service_22": "critical",
+        "service_19": "critical",
+        "service_26": "critical",
+        "service_18": "critical",
+        "service_17": "critical",
+        "service_24": "critical",
+        "service_25": "critical",
+        "service_27": "critical",
+        "service_34": "critical",
+        "service_31": "critical",
+        "service_40": "critical",
+        "service_44": "critical",
+        "service_39": "critical",
+        "service_38": "critical",
+        "service_43": "critical",
+        "service_45": "critical",
+        "service_32": "critical",
+        "service_42": "critical",
+        "service_41": "critical",
+        "service_30": "critical",
+        "service_47": "critical",
+        "service_37": "critical",
+        "service_35": "critical",
+        "service_46": "critical",
+        "service_48": "critical",
+        "service_49": "critical",
+        "service_33": "critical",
+        "service_36": "critical"
+      },
+      "cascade_path": [
+        [
+          "service_0",
+          "service_1",
+          "service_2",
+          "service_3",
+          "service_4",
+          "service_5",
+          "service_6",
+          "service_7",
+          "service_8",
+          "service_9",
+          "service_10",
+          "service_11",
+          "service_12",
+          "service_13",
+          "service_14"
+        ],
+        [
+          "service_15",
+          "service_28",
+          "service_23",
+          "service_20",
+          "service_29",
+          "service_16",
+          "service_21",
+          "service_22",
+          "service_19",
+          "service_26",
+          "service_18",
+          "service_17",
+          "service_24",
+          "service_25",
+          "service_27",
+          "service_34",
+          "service_31",
+          "service_40",
+          "service_44",
+          "service_39",
+          "service_38",
+          "service_43",
+          "service_45",
+          "service_32",
+          "service_42",
+          "service_41",
+          "service_30",
+          "service_47",
+          "service_37",
+          "service_35",
+          "service_46",
+          "service_48",
+          "service_49",
+          "service_33",
+          "service_36"
+        ]
+      ],
+      "recovery_plan": {
+        "services": [
+          "service_0",
+          "service_1",
+          "service_2",
+          "service_15",
+          "service_28",
+          "service_19",
+          "service_10",
+          "service_17",
+          "service_12",
+          "service_18",
+          "service_11",
+          "service_24",
+          "service_13",
+          "service_23",
+          "service_16",
+          "service_21",
+          "service_14",
+          "service_22",
+          "service_20",
+          "service_31",
+          "service_40",
+          "service_44",
+          "service_38",
+          "service_45",
+          "service_42",
+          "service_47",
+          "service_37",
+          "service_26",
+          "service_35",
+          "service_46",
+          "service_49",
+          "service_7",
+          "service_34",
+          "service_4",
+          "service_39",
+          "service_3",
+          "service_29",
+          "service_43",
+          "service_9",
+          "service_32",
+          "service_41",
+          "service_30",
+          "service_25",
+          "service_36",
+          "service_6",
+          "service_48",
+          "service_8",
+          "service_33",
+          "service_27",
+          "service_5"
+        ],
+        "parallel_groups": [
+          [
+            "service_2",
+            "service_1",
+            "service_7"
+          ],
+          [
+            "service_4",
+            "service_3",
+            "service_9"
+          ],
+          [
+            "service_0",
+            "service_6",
+            "service_8"
+          ],
+          [
+            "service_15",
+            "service_28",
+            "service_13"
+          ],
+          [
+            "service_16",
+            "service_21",
+            "service_22"
+          ],
+          [
+            "service_19",
+            "service_10",
+            "service_26"
+          ],
+          [
+            "service_12",
+            "service_18",
+            "service_24"
+          ],
+          [
+            "service_11",
+            "service_23",
+            "service_29"
+          ],
+          [
+            "service_14",
+            "service_17",
+            "service_25"
+          ],
+          [
+            "service_27",
+            "service_5",
+            "service_20"
+          ],
+          [
+            "service_31",
+            "service_40",
+            "service_44"
+          ],
+          [
+            "service_38",
+            "service_45",
+            "service_42"
+          ],
+          [
+            "service_47",
+            "service_37",
+            "service_35"
+          ],
+          [
+            "service_46",
+            "service_49",
+            "service_34"
+          ],
+          [
+            "service_39",
+            "service_43",
+            "service_32"
+          ],
+          [
+            "service_41",
+            "service_30",
+            "service_48"
+          ],
+          [
+            "service_33",
+            "service_36"
+          ]
+        ],
+        "estimated_total_time": 4765.2,
+        "critical_path": [
+          "service_31",
+          "service_15",
+          "service_0"
+        ],
+        "service_recovery_times": {
+          "service_15": 187.2,
+          "service_28": 187.2,
+          "service_31": 330.0,
+          "service_40": 330.0,
+          "service_44": 330.0,
+          "service_2": 216.0,
+          "service_13": 280.8,
+          "service_38": 330.0,
+          "service_1": 216.0,
+          "service_16": 187.2,
+          "service_21": 187.2,
+          "service_45": 330.0,
+          "service_22": 187.2,
+          "service_42": 330.0,
+          "service_47": 330.0,
+          "service_37": 330.0,
+          "service_10": 280.8,
+          "service_19": 187.2,
+          "service_26": 187.2,
+          "service_12": 280.8,
+          "service_18": 187.2,
+          "service_35": 330.0,
+          "service_24": 187.2,
+          "service_46": 330.0,
+          "service_49": 330.0,
+          "service_11": 280.8,
+          "service_7": 216.0,
+          "service_34": 330.0,
+          "service_4": 216.0,
+          "service_39": 330.0,
+          "service_3": 216.0,
+          "service_23": 187.2,
+          "service_29": 187.2,
+          "service_43": 330.0,
+          "service_9": 216.0,
+          "service_14": 280.8,
+          "service_32": 330.0,
+          "service_41": 330.0,
+          "service_30": 330.0,
+          "service_17": 187.2,
+          "service_0": 216.0,
+          "service_25": 187.2,
+          "service_36": 330.0,
+          "service_6": 216.0,
+          "service_48": 330.0,
+          "service_8": 216.0,
+          "service_33": 330.0,
+          "service_27": 187.2,
+          "service_5": 216.0,
+          "service_20": 187.2
+        }
+      },
+      "metrics": {
+        "impact_counts": {
+          "critical": 35,
+          "degraded": 0,
+          "minimal": 0
+        },
+        "cascade_metrics": {
+          "depth": 2,
+          "width": 35,
+          "total_affected": 35
+        },
+        "recovery_metrics": {
+          "total_services_to_recover": 50,
+          "parallel_groups": 17,
+          "critical_path_length": 3,
+          "estimated_total_time": 4765.2
+        },
+        "criticality_metrics": {
+          "avg_criticality_failed": 1.0,
+          "avg_criticality_affected": 0.7142857142857143,
+          "max_criticality_failed": 1.0,
+          "max_criticality_affected": 1.0
+        },
+        "impact_score": 64.5,
+        "total_affected_services": 35,
+        "total_failed_services": 15
+      },
+      "simulation_time": "2025-08-05T22:12:10.378758"
+    }
+  },
+  "timestamp": "2025-08-05T22:12:12.295000"
+}

@@ -1,0 +1,139 @@
+# AURA Docker MCP Integration Configuration
+# This file provides default configuration for the Docker MCP Integration service
+# Environment variables will override these settings
+
+# Service Configuration
+service:
+  name: "docker-mcp-integration"
+  port: 8096
+  grpc_port: 50056
+  host: "0.0.0.0"
+  environment: "development"
+  debug: false
+
+# Docker Configuration
+docker:
+  socket_path: "/var/run/docker.sock"
+  api_version: "auto"
+  timeout: 30
+  tls_verify: false
+  tls_ca_cert: null
+  tls_client_cert: null
+  tls_client_key: null
+
+# MCP Server Configuration
+mcp:
+  server_url: "http://host.docker.internal:3000"
+  timeout: 30
+  retry_attempts: 3
+  retry_delay: 5
+  enable_tls: true
+  verify_certificates: true
+  max_connections: 10
+  authentication_token: null
+  protocol_version: "1.0"
+  heartbeat_interval: 30
+
+# Discovery Configuration
+discovery:
+  enabled: true
+  interval: 60
+  docker_socket_paths:
+    - "/var/run/docker.sock"
+    - "/var/run/docker.sock.raw"
+  mcp_server_urls:
+    - "http://host.docker.internal:3000"
+    - "http://localhost:3000"
+    - "http://127.0.0.1:3000"
+  health_check_timeout: 10
+
+# Cache Configuration
+cache:
+  enabled: true
+  ttl: 300
+  max_size: 1000
+  redis_url: null
+  cleanup_interval: 600
+  memory_threshold: 0.8
+
+# Security Configuration
+security:
+  enable_tls: true
+  verify_certificates: true
+  max_connections: 10
+  allowed_operations:
+    - "list"
+    - "get"
+    - "start"
+    - "stop"
+    - "restart"
+    - "logs"
+    - "stats"
+    - "inspect"
+  audit_logging: true
+  rate_limiting:
+    enabled: true
+    requests_per_minute: 100
+    burst_size: 20
+
+# Monitoring Configuration
+monitoring:
+  enabled: true
+  metrics_port: 9090
+  health_check_interval: 30
+  log_level: "INFO"
+  structured_logging: true
+  log_format: "json"
+  metrics_collection:
+    enabled: true
+    interval: 15
+    retention_days: 7
+
+# AURA Integration Configuration
+aura:
+  web_server_url: "http://aura_web_server:8090"
+  llm_service_url: "http://llm_service:8080"
+  llm_service_address: "llm_service:50051"
+  knowledge_service_url: "http://knowledge_service:8092"
+  knowledge_service_address: "knowledge_service:50053"
+  memory_service_url: "http://memory_service:8000"
+  memory_service_address: "memory_service:50052"
+  timeout: 30
+  retry_attempts: 3
+
+# Environment-specific overrides
+environments:
+  development:
+    service:
+      debug: true
+    monitoring:
+      log_level: "DEBUG"
+    security:
+      verify_certificates: false
+    mcp:
+      verify_certificates: false
+  
+  testing:
+    service:
+      port: 8097
+    docker:
+      socket_path: "/tmp/docker-test.sock"
+    mcp:
+      server_url: "http://localhost:3001"
+    cache:
+      enabled: false
+    monitoring:
+      log_level: "DEBUG"
+  
+  production:
+    service:
+      debug: false
+    monitoring:
+      log_level: "INFO"
+    security:
+      verify_certificates: true
+      rate_limiting:
+        requests_per_minute: 200
+    cache:
+      ttl: 600
+      max_size: 5000

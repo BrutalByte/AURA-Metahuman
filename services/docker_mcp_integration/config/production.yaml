@@ -1,0 +1,293 @@
+# Production Configuration for Docker MCP Integration
+# This file contains production-optimized settings
+
+service:
+  name: "docker-mcp-integration"
+  version: "1.0.0"
+  environment: "production"
+  port: 8099
+  host: "0.0.0.0"
+  debug: false
+  
+  # Worker configuration for production
+  workers: 4
+  max_requests: 1000
+  max_requests_jitter: 50
+  timeout: 30
+  keepalive: 2
+
+docker:
+  host: "unix:///var/run/docker.sock"
+  api_version: "1.41"
+  timeout: 30
+  
+  # Connection pool settings
+  pool_connections: 10
+  pool_maxsize: 20
+  max_retries: 3
+  
+  # Security settings
+  verify_ssl: true
+  read_only: true  # Use read-only Docker socket access
+
+mcp:
+  server_url: "http://host.docker.internal:3000"
+  timeout: 30
+  reconnect_interval: 5
+  max_retries: 5
+  
+  # Connection pool
+  pool_size: 5
+  pool_timeout: 10
+  
+  # Authentication (if required)
+  auth_enabled: false
+  auth_token: ""
+
+health_monitoring:
+  url: "http://health-monitoring:8096"
+  check_interval: 30
+  timeout: 10
+  
+  # Health check configuration
+  startup_timeout: 120
+  shutdown_timeout: 30
+
+caching:
+  enabled: true
+  backend: "redis"  # Use Redis for production
+  redis_url: "redis://redis:6379/0"
+  ttl: 300
+  max_size: 10000
+  
+  # Cache warming
+  warm_on_startup: true
+  warm_interval: 3600
+
+websocket:
+  port: 8100
+  heartbeat_interval: 30
+  max_connections: 1000
+  
+  # Message queue for scaling
+  message_queue: "redis"
+  queue_url: "redis://redis:6379/1"
+
+security:
+  # Authentication
+  auth_enabled: true
+  jwt_secret: "${JWT_SECRET}"
+  jwt_expiry: 3600
+  
+  # API Key authentication
+  api_key_enabled: true
+  api_key: "${API_KEY}"
+  
+  # Rate limiting
+  rate_limiting:
+    enabled: true
+    requests_per_minute: 100
+    burst_size: 20
+    
+  # CORS
+  cors:
+    enabled: true
+    allowed_origins: 
+      - "https://aura.local"
+      - "https://dashboard.aura.local"
+    allowed_methods: ["GET", "POST", "PUT", "DELETE"]
+    allowed_headers: ["*"]
+    allow_credentials: true
+  
+  # SSL/TLS
+  ssl:
+    enabled: true
+    cert_file: "/etc/ssl/certs/aura.crt"
+    key_file: "/etc/ssl/private/aura.key"
+
+logging:
+  level: "WARNING"
+  format: "json"  # Structured logging for production
+  
+  # File logging
+  file:
+    enabled: true
+    path: "/app/logs/docker_mcp_integration.log"
+    max_size: "100MB"
+    backup_count: 10
+    rotation: "time"
+    interval: "midnight"
+  
+  # Syslog integration
+  syslog:
+    enabled: true
+    host: "localhost"
+    port: 514
+    facility: "local0"
+  
+  # Log aggregation
+  aggregation:
+    enabled: true
+    endpoint: "http://logstash:5000"
+    format: "json"
+
+monitoring:
+  # Prometheus metrics
+  metrics:
+    enabled: true
+    port: 9090
+    path: "/metrics"
+    
+  # Custom metrics
+  custom_metrics:
+    - name: "docker_containers_total"
+      type: "gauge"
+      description: "Total number of Docker containers"
+    - name: "mcp_requests_total"
+      type: "counter"
+      description: "Total MCP requests"
+    - name: "api_request_duration_seconds"
+      type: "histogram"
+      description: "API request duration"
+  
+  # Health checks
+  health_checks:
+    enabled: true
+    interval: 30
+    timeout: 10
+    
+    # External health checks
+    external_checks:
+      - name: "docker_daemon"
+        url: "unix:///var/run/docker.sock"
+        timeout: 5
+      - name: "mcp_server"
+        url: "${MCP_SERVER_URL}/health"
+        timeout: 10
+
+performance:
+  # Connection pooling
+  connection_pool:
+    max_connections: 100
+    max_idle_connections: 20
+    idle_timeout: 300
+  
+  # Request processing
+  request_processing:
+    max_concurrent_requests: 100
+    request_timeout: 30
+    slow_request_threshold: 5
+  
+  # Memory management
+  memory:
+    max_memory_usage: "400MB"
+    gc_threshold: 0.8
+    cleanup_interval: 300
+  
+  # Async processing
+  async:
+    max_workers: 20
+    queue_size: 1000
+    batch_size: 10
+
+database:
+  # For persistent storage if needed
+  enabled: false
+  url: "postgresql://user:pass@postgres:5432/docker_mcp"
+  pool_size: 10
+  max_overflow: 20
+  pool_timeout: 30
+
+backup:
+  enabled: true
+  interval: "daily"
+  retention_days: 30
+  
+  # Backup destinations
+  destinations:
+    - type: "s3"
+      bucket: "aura-backups"
+      prefix: "docker-mcp-integration"
+    - type: "local"
+      path: "/app/backups"
+
+alerting:
+  enabled: true
+  
+  # Alert channels
+  channels:
+    - type: "webhook"
+      url: "http://alertmanager:9093/api/v1/alerts"
+    - type: "email"
+      smtp_host: "smtp.company.com"
+      smtp_port: 587
+      from: "alerts@aura.local"
+      to: ["ops@company.com"]
+  
+  # Alert rules
+  rules:
+    - name: "high_error_rate"
+      condition: "error_rate > 0.05"
+      duration: "5m"
+      severity: "warning"
+    - name: "service_down"
+      condition: "up == 0"
+      duration: "1m"
+      severity: "critical"
+    - name: "high_memory_usage"
+      condition: "memory_usage > 0.9"
+      duration: "10m"
+      severity: "warning"
+
+deployment:
+  # Rolling update configuration
+  strategy: "rolling"
+  max_unavailable: 1
+  max_surge: 1
+  
+  # Readiness and liveness probes
+  probes:
+    readiness:
+      path: "/health/ready"
+      initial_delay: 30
+      period: 10
+      timeout: 5
+      failure_threshold: 3
+    liveness:
+      path: "/health/live"
+      initial_delay: 60
+      period: 30
+      timeout: 10
+      failure_threshold: 3
+  
+  # Resource limits
+  resources:
+    requests:
+      cpu: "250m"
+      memory: "256Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+
+# Environment-specific overrides
+environments:
+  staging:
+    logging:
+      level: "INFO"
+    security:
+      auth_enabled: false
+    monitoring:
+      metrics:
+        enabled: false
+  
+  development:
+    service:
+      debug: true
+    logging:
+      level: "DEBUG"
+    security:
+      auth_enabled: false
+      rate_limiting:
+        enabled: false
+    caching:
+      enabled: false

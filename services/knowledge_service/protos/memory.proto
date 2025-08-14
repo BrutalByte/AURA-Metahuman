@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package aura.memory;
+
+// Service for managing the system's memory.
+service MemoryService {
+  // Stores a memory.
+  rpc StoreMemory(StoreMemoryRequest) returns (StoreMemoryResponse);
+
+  // Retrieves memories.
+  rpc RetrieveMemory(RetrieveMemoryRequest) returns (RetrieveMemoryResponse);
+}
+
+// A memory to be stored.
+message Memory {
+  string id = 1;      // A unique identifier for the memory.
+  string content = 2; // The content of the memory.
+  map<string, string> metadata = 3; // Additional metadata for the memory.
+}
+
+// Request to store a memory.
+message StoreMemoryRequest {
+  Memory memory = 1;
+}
+
+// Response after storing a memory.
+message StoreMemoryResponse {
+  string id = 1;      // The ID of the stored memory.
+  bool success = 2;   // Whether the memory was stored successfully.
+}
+
+// Request to retrieve memories.
+message RetrieveMemoryRequest {
+  string query = 1;     // The query to retrieve memories.
+  int32 top_k = 2;      // The number of memories to return.
+}
+
+// Response from a memory retrieval query.
+message RetrieveMemoryResponse {
+  repeated Memory memories = 1;
+}

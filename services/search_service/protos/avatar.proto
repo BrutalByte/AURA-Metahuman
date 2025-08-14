@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package aura.avatar;
+
+// Service definition for Avatar processing (visemes, expressions).
+service AvatarService {
+  // Generates visemes based on text and streams them back with timing info.
+  rpc GenerateVisemesStream (VisemeRequest) returns (stream TimedViseme);
+
+  // Processes a stream of audio chunks for real-time V2F expression generation.
+  // (Placeholder/Future Use)
+  rpc ProcessAudioStreamV2F (stream AudioChunk) returns (stream ExpressionBatch);
+
+  // Processes a complete audio clip for V2F expression generation.
+  // (Placeholder/Future Use)
+  rpc ProcessAudioClipV2F (AudioClipRequest) returns (ExpressionBatch);
+}
+
+// --- Messages ---
+
+// Request to generate visemes from text.
+message VisemeRequest {
+  string text = 1;
+  string language = 2; // Language hint (e.g., "en", "en-us").
+}
+
+// A single viseme group with timing information.
+message TimedViseme {
+  string group = 1;     // Viseme group name (e.g., "PP", "aa", "kk", "neutral"). Mapping depends on target model.
+  float start_time_s = 2; // Start time in seconds relative to the beginning of the utterance.
+  float duration_s = 3;   // Duration of this viseme in seconds.
+}
+
+// A chunk of raw audio data.
+message AudioChunk {
+  bytes audio_chunk = 1; // Audio bytes (format depends on context, e.g., 16kHz 16-bit PCM).
+}
+
+// A snapshot of blendshape weights at a specific time.
+message BlendshapeValues {
+  float timestamp_s = 1;          // Timestamp in seconds relative to the start of the audio/animation.
+  map<string, float> weights = 2; // Maps blendshape names (e.g., "mouthSmile", "jawOpen") to their weights (typically 0.0 to 1.0).
+}
+
+// A batch of expression snapshots (can be one or more).
+message ExpressionBatch {
+  repeated BlendshapeValues expressions = 1;
+}
+
+// Request to process a complete audio clip.
+message AudioClipRequest {
+    string request_id = 1; // Optional identifier for tracking.
+    bytes audio_bytes = 2; // The complete audio data (e.g., WAV file bytes).
+    string language = 3;   // Language hint.
+    string text = 4;       // Optional: Original text corresponding to the audio for context.
+}

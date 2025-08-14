@@ -1,0 +1,76 @@
+# Docker Compose configuration for testing environment
+# Use with: docker-compose -f docker-compose.yml -f docker-compose.test.yml up
+
+version: '3.8'
+
+services:
+  docker_mcp_integration:
+    # Testing-specific overrides
+    environment:
+      - ENVIRONMENT=testing
+      - DEBUG=true
+      - LOG_LEVEL=DEBUG
+      - MONITORING__LOG_LEVEL=DEBUG
+      - SECURITY__VERIFY_CERTIFICATES=false
+      - MCP__VERIFY_CERTIFICATES=false
+      - DOCKER_MCP_SERVICE_PORT=8097  # Different port for testing
+      - DOCKER_MCP_GRPC_PORT=50057    # Different gRPC port for testing
+      - CACHE__ENABLED=false          # Disable cache for testing
+      - DISCOVERY__INTERVAL=10        # Faster discovery for testing
+    
+    ports:
+      - "8097:8097"  # Different external port for testing
+      - "50057:50057"  # Different gRPC port for testing
+      - "9091:9090"  # Different metrics port for testing
+    
+    # Testing-specific volumes
+    volumes:
+      - ./services/docker_mcp_integration:/app:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - docker_mcp_cache_test:/app/cache
+      - docker_mcp_logs_test:/app/logs
+      - ./volumes/docker_mcp/config/environments/testing.yaml:/app/config/testing.yaml:ro
+    
+    # Testing command with coverage
+    command: ["python", "-m", "pytest", "--cov=.", "--cov-report=html", "-v"]
+    
+    # Minimal resource limits for testing
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '0.5'
+    
+    # Fast health checks for testing
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8097/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 2
+      start_period: 10s
+    
+    # Testing network
+    networks:
+      - docker_mcp_test_network
+
+  # Mock MCP server for testing
+  mock_mcp_server:
+    image: wiremock/wiremock:latest
+    ports:
+      - "3001:8080"
+    volumes:
+      - ./services/docker_mcp_integration/tests/mocks:/home/wiremock
+    command: ["--global-response-templating", "--verbose"]
+    networks:
+      - docker_mcp_test_network
+
+volumes:
+  docker_mcp_cache_test:
+    driver: local
+  docker_mcp_logs_test:
+    driver: local
+
+networks:
+  docker_mcp_test_network:
+    driver: bridge
+    name: aura_docker_mcp_test

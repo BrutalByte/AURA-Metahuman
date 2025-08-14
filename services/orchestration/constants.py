@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""
+Constants for Workflow Engine
+"""
+
+# Default timeouts (seconds)
+DEFAULT_TASK_TIMEOUT = 300  # 5 minutes
+DEFAULT_CLEANUP_INTERVAL = 3600  # 1 hour
+DEFAULT_EXECUTION_RETENTION_DAYS = 30
+
+# Worker configuration
+DEFAULT_MAX_WORKERS = 10
+MIN_WORKERS = 1
+MAX_WORKERS = 100
+
+# Rate limiting
+DEFAULT_RATE_LIMIT_WINDOW = 3600  # 1 hour
+DEFAULT_RATE_LIMIT_REQUESTS = 1000
+
+# Logging
+MAX_LOG_ENTRY_LENGTH = 1000
+MAX_RESULT_LENGTH = 1000
+
+# Retry configuration
+DEFAULT_MAX_RETRIES = 3
+MIN_RETRIES = 0
+MAX_RETRIES = 10
+
+# File watching
+FILE_CHANGE_DEBOUNCE_SECONDS = 1.0

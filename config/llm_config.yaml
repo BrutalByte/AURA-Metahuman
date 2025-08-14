@@ -1,0 +1,11 @@
+# aura/config/llm_config.yaml
+# Optional overrides for llm_service if not set by env vars in docker-compose.yml
+# These are placeholders and generally env vars are preferred for containerized services.
+
+# service_port: 8080
+# vllm_port: 8000 # Internal vLLM/Llama.cpp server port
+# vllm_model: "mistralai/Mistral-7B-Instruct-v0.1" # Default model if VLLM backend used
+# backend_preference: "vllm" # 'vllm' or 'llama_cpp'
+# llama_cpp_model_path: "/models/your_model.gguf" # Path inside container if llama_cpp backend used
+# context_token_limit: 3000 # Max context window size (approx)
+# summary_max_tokens: 250 # Max tokens for conversation summary

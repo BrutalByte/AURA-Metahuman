@@ -1,0 +1,1 @@
+# Core components for Docker MCP Integration

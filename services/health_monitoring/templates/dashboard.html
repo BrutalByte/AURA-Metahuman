@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .dashboard-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+        
+        .metric-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #495057;
+        }
+        
+        .metric-label {
+            color: #6c757d;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+        
+        .status-healthy { background-color: #28a745; }
+        .status-warning { background-color: #ffc107; }
+        .status-critical { background-color: #dc3545; }
+        
+        .alert-card {
+            border-left: 4px solid;
+            margin-bottom: 10px;
+        }
+        
+        .alert-critical { border-left-color: #dc3545; }
+        .alert-warning { border-left-color: #ffc107; }
+        .alert-info { border-left-color: #17a2b8; }
+        
+        .chart-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .refresh-indicator {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .refresh-indicator.active {
+            opacity: 1;
+        }
+        
+        .sidebar {
+            background: white;
+            min-height: calc(100vh - 200px);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-link {
+            color: #495057;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            transition: all 0.2s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background-color: #e9ecef;
+            color: #495057;
+        }
+        
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .metric-value {
+                font-size: 2rem;
+            }
+            
+            .sidebar {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="dashboard-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1><i class="fas fa-chart-line me-3"></i>{{ title }}</h1>
+                    <p class="mb-0">Real-time monitoring and observability dashboard</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="d-flex justify-content-end align-items-center">
+                        <span class="status-indicator" id="connection-status"></span>
+                        <span id="connection-text">Connected</span>
+                        <button class="btn btn-outline-light ms-3" onclick="refreshDashboard()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2">
+                <div class="sidebar">
+                    <h5>Navigation</h5>
+                    <nav class="nav flex-column">
+                        <a class="nav-link active" href="#overview" onclick="showSection('overview')">
+                            <i class="fas fa-tachometer-alt me-2"></i>Overview
+                        </a>
+                        <a class="nav-link" href="#system" onclick="showSection('system')">
+                            <i class="fas fa-server me-2"></i>System Metrics
+                        </a>
+                        <a class="nav-link" href="#dependencies" onclick="showSection('dependencies')">
+                            <i class="fas fa-project-diagram me-2"></i>Dependencies
+                        </a>
+                        <a class="nav-link" href="#predictions" onclick="showSection('predictions')">
+                            <i class="fas fa-brain me-2"></i>Predictions
+                        </a>
+                        <a class="nav-link" href="#simulations" onclick="showSection('simulations')">
+                            <i class="fas fa-flask me-2"></i>Simulations
+                        </a>
+                        <a class="nav-link" href="#api" onclick="showSection('api')">
+                            <i class="fas fa-plug me-2"></i>API Performance
+                        </a>
+                        <a class="nav-link" href="#alerts" onclick="showSection('alerts')">
+                            <i class="fas fa-exclamation-triangle me-2"></i>Alerts
+                        </a>
+                    </nav>
+                    
+                    <hr>
+                    
+                    <h6>Quick Actions</h6>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-sm btn-outline-primary" onclick="exportMetrics()">
+                            <i class="fas fa-download me-1"></i>Export Metrics
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="clearAlerts()">
+                            <i class="fas fa-trash me-1"></i>Clear Alerts
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10">
+                <!-- Overview Section -->
+                <div id="overview-section" class="dashboard-section">
+                    <div class="row">
+                        <!-- System Health Overview -->
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div class="metric-label">System Health</div>
+                                        <div class="metric-value" id="system-health-status">
+                                            <span class="status-indicator status-healthy"></span>Healthy
+                                        </div>
+                                    </div>
+                                    <i class="fas fa-heartbeat fa-2x text-success"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div class="metric-label">CPU Usage</div>
+                                        <div class="metric-value" id="cpu-usage">0%</div>
+                                    </div>
+                                    <i class="fas fa-microchip fa-2x text-primary"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div class="metric-label">Memory Usage</div>
+                                        <div class="metric-value" id="memory-usage">0%</div>
+                                    </div>
+                                    <i class="fas fa-memory fa-2x text-info"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div class="metric-label">Active Alerts</div>
+                                        <div class="metric-value" id="active-alerts">0</div>
+                                    </div>
+                                    <i class="fas fa-bell fa-2x text-warning"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Charts Row -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="chart-container">
+                                <h5>CPU Usage Over Time</h5>
+                                <div id="cpu-chart" style="height: 300px;"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="chart-container">
+                                <h5>Memory Usage Over Time</h5>
+                                <div id="memory-chart" style="height: 300px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Metrics Section -->
+                <div id="system-section" class="dashboard-section" style="display: none;">
+                    <h3>System Metrics</h3>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="metric-card">
+                                <h6>Disk Usage</h6>
+                                <div class="metric-value" id="disk-usage">0%</div>
+                                <div class="progress mt-2">
+                                    <div class="progress-bar" id="disk-progress" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="metric-card">
+                                <h6>Network I/O</h6>
+                                <div class="metric-value" id="network-io">0 MB/s</div>
+                                <small class="text-muted">Combined send/receive</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="metric-card">
+                                <h6>Load Average</h6>
+                                <div class="metric-value" id="load-average">0.00</div>
+                                <small class="text-muted">1 minute average</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dependencies Section -->
+                <div id="dependencies-section" class="dashboard-section" style="display: none;">
+                    <h3>Dependency Management</h3>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="metric-card">
+                                <h6>Graph Nodes</h6>
+                                <div class="metric-value" id="graph-nodes">0</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="metric-card">
+                                <h6>Graph Edges</h6>
+                                <div class="metric-value" id="graph-edges">0</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="metric-card">
+                                <h6>Updates Today</h6>
+                                <div class="metric-value" id="updates-today">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Predictions Section -->
+                <div id="predictions-section" class="dashboard-section" style="display: none;">
+                    <h3>Prediction Engine</h3>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <h6>Active Predictions</h6>
+                                <div class="metric-value" id="active-predictions">0</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <h6>Accuracy Score</h6>
+                                <div class="metric-value" id="prediction-accuracy">0%</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <h6>High Risk</h6>
+                                <div class="metric-value text-danger" id="high-risk-predictions">0</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <h6>Avg Generation Time</h6>
+                                <div class="metric-value" id="avg-prediction-time">0s</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulations Section -->
+                <div id="simulations-section" class="dashboard-section" style="display: none;">
+                    <h3>Simulation Engine</h3>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <h6>Active Simulations</h6>
+                                <div class="metric-value" id="active-simulations">0</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <h6>Completed Today</h6>
+                                <div class="metric-value" id="simulations-today">0</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <h6>Success Rate</h6>
+                                <div class="metric-value" id="simulation-success-rate">0%</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <h6>Avg Execution Time</h6>
+                                <div class="metric-value" id="avg-simulation-time">0s</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- API Performance Section -->
+                <div id="api-section" class="dashboard-section" style="display: none;">
+                    <h3>API Performance</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="chart-container">
+                                <h5>Response Time Distribution</h5>
+                                <div id="api-response-chart" style="height: 300px;"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="chart-container">
+                                <h5>Request Rate</h5>
+                                <div id="api-rate-chart" style="height: 300px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alerts Section -->
+                <div id="alerts-section" class="dashboard-section" style="display: none;">
+                    <h3>Active Alerts</h3>
+                    <div id="alerts-container">
+                        <!-- Alerts will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loading-spinner">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <p>Loading dashboard data...</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Dashboard JavaScript
+        let refreshInterval;
+        let currentSection = 'overview';
+        
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeDashboard();
+            startAutoRefresh();
+        });
+        
+        function initializeDashboard() {
+            updateConnectionStatus(true);
+            loadDashboardData();
+        }
+        
+        function startAutoRefresh() {
+            refreshInterval = setInterval(loadDashboardData, 30000); // Refresh every 30 seconds
+        }
+        
+        function stopAutoRefresh() {
+            if (refreshInterval) {
+                clearInterval(refreshInterval);
+            }
+        }
+        
+        function updateConnectionStatus(connected) {
+            const statusIndicator = document.getElementById('connection-status');
+            const statusText = document.getElementById('connection-text');
+            
+            if (connected) {
+                statusIndicator.className = 'status-indicator status-healthy';
+                statusText.textContent = 'Connected';
+            } else {
+                statusIndicator.className = 'status-indicator status-critical';
+                statusText.textContent = 'Disconnected';
+            }
+        }
+        
+        async function loadDashboardData() {
+            try {
+                showLoading(true);
+                
+                // Load metrics data
+                const response = await fetch('/api/metrics');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                updateMetrics(data);
+                
+                // Load alerts
+                const alertsResponse = await fetch('/api/alerts');
+                if (alertsResponse.ok) {
+                    const alertsData = await alertsResponse.json();
+                    updateAlerts(alertsData.alerts);
+                }
+                
+                updateConnectionStatus(true);
+                
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+                updateConnectionStatus(false);
+            } finally {
+                showLoading(false);
+            }
+        }
+        
+        function updateMetrics(data) {
+            const systemMetrics = data.system_metrics || {};
+            const healthStatus = data.health_status || {};
+            
+            // Update system health
+            updateSystemHealth(healthStatus);
+            
+            // Update CPU usage
+            if (systemMetrics.cpu_usage) {
+                document.getElementById('cpu-usage').textContent = 
+                    systemMetrics.cpu_usage.current.toFixed(1) + '%';
+            }
+            
+            // Update memory usage
+            if (systemMetrics.memory_usage) {
+                document.getElementById('memory-usage').textContent = 
+                    systemMetrics.memory_usage.current.toFixed(1) + '%';
+            }
+            
+            // Update disk usage
+            if (systemMetrics.disk_usage) {
+                const diskUsage = systemMetrics.disk_usage.current.toFixed(1);
+                document.getElementById('disk-usage').textContent = diskUsage + '%';
+                document.getElementById('disk-progress').style.width = diskUsage + '%';
+            }
+            
+            // Update charts
+            updateCharts(data);
+        }
+        
+        function updateSystemHealth(healthStatus) {
+            const statusElement = document.getElementById('system-health-status');
+            const status = healthStatus.status || 'unknown';
+            
+            let statusClass = 'status-healthy';
+            let statusText = 'Healthy';
+            let iconClass = 'text-success';
+            
+            switch (status) {
+                case 'critical':
+                    statusClass = 'status-critical';
+                    statusText = 'Critical';
+                    iconClass = 'text-danger';
+                    break;
+                case 'degraded':
+                    statusClass = 'status-warning';
+                    statusText = 'Degraded';
+                    iconClass = 'text-warning';
+                    break;
+                case 'healthy':
+                default:
+                    statusClass = 'status-healthy';
+                    statusText = 'Healthy';
+                    iconClass = 'text-success';
+                    break;
+            }
+            
+            statusElement.innerHTML = `<span class="status-indicator ${statusClass}"></span>${statusText}`;
+        }
+        
+        function updateAlerts(alerts) {
+            const alertsContainer = document.getElementById('alerts-container');
+            const activeAlertsCount = document.getElementById('active-alerts');
+            
+            activeAlertsCount.textContent = alerts.length;
+            
+            if (alerts.length === 0) {
+                alertsContainer.innerHTML = '<div class="alert alert-success"><i class="fas fa-check-circle me-2"></i>No active alerts</div>';
+                return;
+            }
+            
+            let alertsHtml = '';
+            alerts.forEach(alert => {
+                const alertClass = `alert-${alert.severity}`;
+                const iconClass = alert.severity === 'critical' ? 'fa-exclamation-triangle' : 
+                                 alert.severity === 'warning' ? 'fa-exclamation-circle' : 'fa-info-circle';
+                
+                alertsHtml += `
+                    <div class="alert alert-dismissible ${alertClass}">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6><i class="fas ${iconClass} me-2"></i>${alert.title}</h6>
+                                <p class="mb-1">${alert.message}</p>
+                                <small class="text-muted">
+                                    <i class="fas fa-clock me-1"></i>${new Date(alert.timestamp).toLocaleString()}
+                                    <span class="ms-3"><i class="fas fa-tag me-1"></i>${alert.component}</span>
+                                </small>
+                            </div>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-secondary" onclick="acknowledgeAlert('${alert.id}')">
+                                    <i class="fas fa-check"></i> Acknowledge
+                                </button>
+                                <button class="btn btn-outline-success" onclick="resolveAlert('${alert.id}')">
+                                    <i class="fas fa-times"></i> Resolve
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            alertsContainer.innerHTML = alertsHtml;
+        }
+        
+        async function updateCharts(data) {
+            // Update CPU chart
+            try {
+                const cpuResponse = await fetch('/api/charts/cpu_usage?time_range=1h');
+                if (cpuResponse.ok) {
+                    const cpuData = await cpuResponse.json();
+                    if (cpuData.data) {
+                        Plotly.newPlot('cpu-chart', cpuData.data, cpuData.layout, {responsive: true});
+                    }
+                }
+            } catch (error) {
+                console.error('Error updating CPU chart:', error);
+            }
+            
+            // Update memory chart
+            try {
+                const memoryResponse = await fetch('/api/charts/memory_usage?time_range=1h');
+                if (memoryResponse.ok) {
+                    const memoryData = await memoryResponse.json();
+                    if (memoryData.data) {
+                        Plotly.newPlot('memory-chart', memoryData.data, memoryData.layout, {responsive: true});
+                    }
+                }
+            } catch (error) {
+                console.error('Error updating memory chart:', error);
+            }
+        }
+        
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.dashboard-section');
+            sections.forEach(section => section.style.display = 'none');
+            
+            // Show selected section
+            document.getElementById(sectionName + '-section').style.display = 'block';
+            
+            // Update navigation
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            currentSection = sectionName;
+        }
+        
+        function showLoading(show) {
+            const spinner = document.getElementById('loading-spinner');
+            spinner.style.display = show ? 'block' : 'none';
+        }
+        
+        function refreshDashboard() {
+            loadDashboardData();
+        }
+        
+        async function acknowledgeAlert(alertId) {
+            try {
+                const response = await fetch(`/api/alerts/${alertId}/acknowledge`, {
+                    method: 'POST'
+                });
+                
+                if (response.ok) {
+                    loadDashboardData(); // Refresh to show updated alerts
+                } else {
+                    console.error('Failed to acknowledge alert');
+                }
+            } catch (error) {
+                console.error('Error acknowledging alert:', error);
+            }
+        }
+        
+        async function resolveAlert(alertId) {
+            try {
+                const response = await fetch(`/api/alerts/${alertId}/resolve`, {
+                    method: 'POST'
+                });
+                
+                if (response.ok) {
+                    loadDashboardData(); // Refresh to show updated alerts
+                } else {
+                    console.error('Failed to resolve alert');
+                }
+            } catch (error) {
+                console.error('Error resolving alert:', error);
+            }
+        }
+        
+        function exportMetrics() {
+            window.open('/api/metrics/prometheus', '_blank');
+        }
+        
+        function clearAlerts() {
+            if (confirm('Are you sure you want to clear all resolved alerts?')) {
+                // Implementation would depend on backend API
+                console.log('Clear alerts functionality would be implemented here');
+            }
+        }
+        
+        // Handle window resize for responsive charts
+        window.addEventListener('resize', function() {
+            if (currentSection === 'overview') {
+                Plotly.Plots.resize('cpu-chart');
+                Plotly.Plots.resize('memory-chart');
+            }
+        });
+        
+        // Handle page visibility change to pause/resume updates
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                stopAutoRefresh();
+            } else {
+                startAutoRefresh();
+            }
+        });
+    </script>
+</body>
+</html>

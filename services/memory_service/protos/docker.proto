@@ -1,0 +1,136 @@
+syntax = "proto3";
+
+package docker;
+
+import "google/protobuf/timestamp.proto";
+
+// Enum for container status
+enum ContainerStatus {
+  UNKNOWN = 0;
+  RUNNING = 1;
+  EXITED = 2;
+  STOPPED = 3;
+  PAUSED = 4;
+  RESTARTING = 5;
+  REMOVING = 6;
+  DEAD = 7;
+  CREATED = 8;
+}
+
+// Message for port mapping
+message PortMapping {
+  int32 container_port = 1;
+  optional int32 host_port = 2;
+  string protocol = 3;
+  string host_ip = 4;
+}
+
+// Message for network information
+message NetworkInfo {
+  string name = 1;
+  string ip_address = 2;
+  string gateway = 3;
+  string subnet = 4;
+  string mac_address = 5;
+}
+
+// Message for volume mount
+message VolumeMount {
+  string source = 1;
+  string destination = 2;
+  string mode = 3;
+  string type = 4;
+}
+
+// Message for container information
+message Container {
+  string id = 1;
+  string name = 2;
+  string image = 3;
+  string image_id = 4;
+  ContainerStatus status = 5;
+  string state = 6;
+  repeated PortMapping ports = 7;
+  repeated NetworkInfo networks = 8;
+  repeated VolumeMount volumes = 9;
+  map<string, string> labels = 10;
+  map<string, string> environment = 11;
+  google.protobuf.Timestamp created_at = 12;
+  optional google.protobuf.Timestamp started_at = 13;
+  optional google.protobuf.Timestamp finished_at = 14;
+  bool is_aura_service = 15;
+  optional string service_type = 16; // Corresponds to AuraServiceType enum in Python
+  string command = 17;
+  repeated string args = 18;
+  optional string working_dir = 19;
+  optional string user = 20;
+}
+
+// Request to list containers
+message ListContainersRequest {
+  bool all = 1;
+  map<string, string> filters = 2;
+  optional int32 limit = 3;
+}
+
+// Response for listing containers
+message ListContainersResponse {
+  repeated Container containers = 1;
+  int32 total_count = 2;
+  int32 aura_services_count = 3;
+  int32 running_count = 4;
+}
+
+// Request to get a single container
+message GetContainerRequest {
+  string container_id = 1;
+}
+
+// Request for container operation (start, stop, restart)
+message ContainerOperationRequest {
+  string container_id = 1;
+  bool force = 2;
+  optional int32 timeout = 3;
+}
+
+// Response for container operation
+message ContainerOperationResponse {
+  bool success = 1;
+  string message = 2;
+  string container_id = 3;
+  string operation = 4;
+}
+
+// Request to get container logs
+message GetContainerLogsRequest {
+  string container_id = 1;
+  int32 tail = 2;
+}
+
+// Response for container logs
+message GetContainerLogsResponse {
+  string container_id = 1;
+  string logs = 2;
+}
+
+// Request to get container stats
+message GetContainerStatsRequest {
+  string container_id = 1;
+}
+
+// Response for container stats (simplified for now)
+message GetContainerStatsResponse {
+  string container_id = 1;
+  map<string, string> stats = 2; // Using string for simplicity, can be more structured
+}
+
+// Service definition for Docker operations
+service DockerService {
+  rpc ListContainers (ListContainersRequest) returns (ListContainersResponse);
+  rpc GetContainer (GetContainerRequest) returns (Container);
+  rpc StartContainer (ContainerOperationRequest) returns (ContainerOperationResponse);
+  rpc StopContainer (ContainerOperationRequest) returns (ContainerOperationResponse);
+  rpc RestartContainer (ContainerOperationRequest) returns (ContainerOperationResponse);
+  rpc GetContainerLogs (GetContainerLogsRequest) returns (GetContainerLogsResponse);
+  rpc GetContainerStats (GetContainerStatsRequest) returns (GetContainerStatsResponse);
+}

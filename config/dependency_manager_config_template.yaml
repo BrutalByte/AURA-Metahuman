@@ -1,0 +1,327 @@
+# AURA Dependency Manager Configuration Template
+# Copy this file to dependency_manager_config.yaml and customize for your environment
+
+# Service Configuration
+service:
+  name: "dependency_manager_enhancements"
+  version: "1.0.0"
+  port: 8097
+  host: "0.0.0.0"
+  debug: false
+  
+  # Feature toggles for gradual rollout
+  features:
+    visualization_enabled: true
+    prediction_enabled: true
+    simulation_enabled: true
+    adaptive_learning_enabled: true
+    suggestion_system_enabled: true
+    real_time_updates_enabled: true
+
+# Database Configuration
+database:
+  # File-based storage configuration
+  storage_type: "file"
+  data_directory: "./data/dependency_manager"
+  backup_directory: "./backups/dependency_manager"
+  
+  # Backup settings
+  backup:
+    enabled: true
+    interval_hours: 24
+    retention_days: 30
+    compress: true
+
+# Dependency Analysis Configuration
+analysis:
+  # Prediction engine settings
+  prediction:
+    enabled: true
+    update_interval_seconds: 300  # 5 minutes
+    confidence_threshold: 0.7
+    prediction_horizon_minutes: 60
+    
+    # Weight factors for prediction algorithm
+    weight_factors:
+      base: 1.0
+      status: 1.2
+      metrics: 1.5
+      criticality: 1.0
+      historical: 0.8
+    
+    # Thresholds for early warning detection
+    thresholds:
+      cpu_usage: 80.0
+      memory_usage: 85.0
+      error_rate: 0.05
+      response_time_ms: 5000
+  
+  # Risk assessment settings
+  risk_assessment:
+    enabled: true
+    update_interval_seconds: 180  # 3 minutes
+    cascade_threshold: 0.7
+    high_risk_threshold: 0.8
+    
+    # Risk level thresholds
+    risk_levels:
+      low: 0.3
+      medium: 0.6
+      high: 0.8
+
+# Simulation Configuration
+simulation:
+  enabled: true
+  max_concurrent_simulations: 3
+  max_simulation_history: 50
+  default_timeout_seconds: 300
+  
+  # Simulation parameters
+  parameters:
+    max_cascade_depth: 10
+    recovery_enabled: true
+    parallel_recovery_limit: 3
+    recovery_timeout_seconds: 120
+
+# Adaptive Learning Configuration
+learning:
+  enabled: true
+  observation_window_hours: 24
+  min_interactions_for_suggestion: 10
+  confidence_threshold: 0.8
+  
+  # Learning parameters
+  parameters:
+    pattern_detection_threshold: 0.7
+    suggestion_cooldown_hours: 6
+    max_pending_suggestions: 20
+    auto_apply_threshold: 0.95  # Very high confidence for auto-apply
+
+# Visualization Configuration
+visualization:
+  enabled: true
+  max_nodes_for_full_render: 100
+  cache_ttl_seconds: 300
+  
+  # Graph layout settings
+  layout:
+    algorithm: "force_directed"
+    iterations: 100
+    node_spacing: 50
+    edge_length: 100
+  
+  # Color schemes
+  colors:
+    healthy: "#28a745"
+    degraded: "#ffc107"
+    critical: "#dc3545"
+    unknown: "#6c757d"
+    
+    # Dependency types
+    hard_dependency: "#dc3545"
+    soft_dependency: "#007bff"
+    optional_dependency: "#28a745"
+
+# API Configuration
+api:
+  # Rate limiting
+  rate_limiting:
+    enabled: true
+    requests_per_minute: 100
+    burst_size: 20
+    
+    # Endpoint-specific limits
+    endpoints:
+      "/simulate": 10
+      "/relation": 50
+      "/graph": 200
+  
+  # CORS settings
+  cors:
+    enabled: true
+    allowed_origins: ["*"]
+    allowed_methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+    allowed_headers: ["*"]
+  
+  # Authentication
+  authentication:
+    enabled: false  # Set to true in production
+    token_expiry_hours: 24
+    secret_key: "change-this-in-production"
+
+# Monitoring and Logging
+monitoring:
+  # Metrics collection
+  metrics:
+    enabled: true
+    collection_interval_seconds: 60
+    retention_days: 30
+    
+    # Metrics to collect
+    collect:
+      - "api_request_count"
+      - "api_response_time"
+      - "prediction_accuracy"
+      - "simulation_execution_time"
+      - "dependency_update_count"
+  
+  # Health checks
+  health_checks:
+    enabled: true
+    interval_seconds: 30
+    timeout_seconds: 10
+    
+    # Health check endpoints
+    endpoints:
+      - name: "self"
+        url: "http://localhost:8097/health"
+      - name: "health_monitoring"
+        url: "http://localhost:8096/health"
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  # File logging
+  file:
+    enabled: true
+    path: "./logs/dependency_manager.log"
+    max_size_mb: 100
+    backup_count: 5
+    rotation: "time"  # time or size
+  
+  # Console logging
+  console:
+    enabled: true
+    colored: true
+  
+  # Structured logging for production
+  structured:
+    enabled: false
+    format: "json"
+
+# Performance Configuration
+performance:
+  # Caching
+  cache:
+    enabled: true
+    ttl_seconds: 300
+    max_size: 1000
+    
+    # Cache types
+    types:
+      graph_data: true
+      predictions: true
+      risk_assessments: true
+      simulation_results: true
+  
+  # Async processing
+  async:
+    max_workers: 10
+    queue_size: 100
+    timeout_seconds: 30
+  
+  # Memory management
+  memory:
+    max_history_entries: 10000
+    cleanup_interval_hours: 6
+    gc_threshold: 0.8
+
+# Integration Configuration
+integration:
+  # Health monitoring service
+  health_monitoring:
+    enabled: true
+    url: "http://localhost:8096"
+    timeout_seconds: 10
+    retry_attempts: 3
+  
+  # Metrics collector
+  metrics_collector:
+    enabled: true
+    url: "http://localhost:8095"
+    timeout_seconds: 5
+  
+  # WebSocket configuration
+  websocket:
+    enabled: true
+    port: 8098
+    max_connections: 100
+    heartbeat_interval_seconds: 30
+
+# Security Configuration
+security:
+  # Data encryption
+  encryption:
+    enabled: false  # Enable in production
+    algorithm: "AES-256-GCM"
+    key_rotation_days: 90
+  
+  # Access control
+  access_control:
+    enabled: false  # Enable in production
+    admin_users: []
+    read_only_users: []
+  
+  # Audit logging
+  audit:
+    enabled: true
+    log_file: "./logs/dependency_manager_audit.log"
+    events:
+      - "dependency_updated"
+      - "simulation_run"
+      - "suggestion_approved"
+      - "configuration_changed"
+
+# Development Configuration
+development:
+  # Only used when debug: true
+  auto_reload: true
+  mock_data: false
+  test_mode: false
+  
+  # Development endpoints
+  dev_endpoints:
+    enabled: false
+    reset_data: false
+    generate_test_data: false
+
+# Environment-specific overrides
+# These can be overridden by environment variables with DEPENDENCY_MANAGER_ prefix
+# Example: DEPENDENCY_MANAGER_SERVICE_PORT=8099
+environment_overrides:
+  production:
+    service:
+      debug: false
+    api:
+      authentication:
+        enabled: true
+    security:
+      encryption:
+        enabled: true
+      access_control:
+        enabled: true
+    logging:
+      level: "WARNING"
+      structured:
+        enabled: true
+  
+  staging:
+    service:
+      debug: false
+    api:
+      authentication:
+        enabled: true
+    logging:
+      level: "INFO"
+  
+  development:
+    service:
+      debug: true
+    development:
+      auto_reload: true
+      dev_endpoints:
+        enabled: true
+    logging:
+      level: "DEBUG"

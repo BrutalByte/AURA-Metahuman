@@ -1,0 +1,40 @@
+.container {
+  background: #ffe6e6;
+  border: 1px solid #ff9999;
+  border-radius: 4px;
+  padding: 12px;
+  margin-bottom: 20px;
+  color: #cc0000;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.message {
+  flex: 1;
+  font-size: 14px;
+}
+
+.retryButton {
+  padding: 6px 12px;
+  border: 1px solid #cc0000;
+  background: white;
+  color: #cc0000;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.retryButton:hover {
+  background: #cc0000;
+  color: white;
+}

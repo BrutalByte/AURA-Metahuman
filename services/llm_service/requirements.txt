@@ -3,6 +3,8 @@ fastapi>=0.100.0
 uvicorn[standard]>=0.23.0 # ASGI server
 httpx>=0.25.0 # For making requests (to backend LLM server, memory, search)
 pydantic>=2.0.0 # For API request/response models
+protobuf>=4.21.0 # For gRPC compatibility
+grpcio>=1.59.0 # For gRPC functionality
 asyncio>=3.4.3
 
 # --- Core LLM Backend ---
@@ -23,4 +25,4 @@ psutil>=5.9.0 # For hardware detection (CPU/RAM)
 # --- Optional dependencies (If needed by specific models or tokenizers used directly) ---
 transformers>=4.36.0 # Usually vLLM/LlamaCPP handle model loading
 torch>=2.0.0
-accelerate>=0.20.0
+accelerate>=0.25.0

@@ -1,0 +1,8 @@
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+httpx>=0.25.0
+websockets>=11.0 # For FastAPI WebSocket support
+grpcio>=1.50.0
+grpcio-tools>=1.50.0 # For protobuf imports needed by gRPC client logic
+protobuf>=4.0.0
+pydantic>=2.0.0 # Implicit dependency

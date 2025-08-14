@@ -53,6 +53,7 @@ ENV HF_HOME=/home/appuser/.cache/huggingface
 ENV TRANSFORMERS_CACHE=/home/appuser/.cache/huggingface/hub
 ENV HF_HUB_CACHE=/home/appuser/.cache/huggingface/hub
 ENV LOG_LEVEL=INFO
+ENV PYTHONPATH=/app:/app/protos
 
 # Command to run the application
-CMD ["python3", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "${LLM_SERVICE_PORT}"]
+CMD python3 -m uvicorn main:app --host 0.0.0.0 --port 8080

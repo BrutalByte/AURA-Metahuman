@@ -1,0 +1,19 @@
+{
+  "models": {
+    "database": {
+      "weight_factors": {
+        "base": 1.2,
+        "status": 0.8,
+        "metrics": 1.5,
+        "criticality": 1.0
+      },
+      "thresholds": {
+        "cpu_usage": 75,
+        "memory_usage": 80,
+        "response_time": 0.2
+      },
+      "last_updated": "2025-08-02T19:15:42.016835"
+    }
+  },
+  "timestamp": "2025-08-02T19:15:42.017340"
+}

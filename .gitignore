@@ -1,3 +1,6 @@
+# aura/.gitignore
+# Specifies intentionally untracked files that Git should ignore.
+
 # Python cache files and artifacts
 __pycache__/
 *.py[cod]
@@ -16,19 +19,26 @@ wheels/
 # Virtual environments
 venv/
 .venv/
+.venv_aura/
 env/
 ENV/
 
 # Node.js / Web UI dependencies and build output
+node_modules/
 aura_web_ui/node_modules/
 aura_web_ui/dist/
 aura_web_ui/build/
+aura-frontend/node_modules/
+aura-frontend/.next/
+aura-frontend/dist/
+aura-frontend/build/
 yarn.lock
 package-lock.json
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 aura_web_ui/.vite/
+*.tsbuildinfo
 
 # IDE / Editor specific files
 .idea/
@@ -50,6 +60,10 @@ services/speech_service/speakers/*.wav
 services/memory_service/st_cache/
 /tmp/aura_tts_*
 
+# Docker volumes and persistent data
+volumes/
+logs/
+
 # Operating system files
 .DS_Store
 Thumbs.db
@@ -59,6 +73,8 @@ Thumbs.db
 htmlcov/
 .coverage*
 aura_desktop_app.log # Specific log file
+test_reports/
+performance_validation_report_*.json
 
 # Neo4j Data (external volume preferred)
 neo4j_data/
@@ -69,6 +85,10 @@ neo4j_plugins/
 aura_desktop/services/grpc_generated/
 services/**/grpc_generated/
 services/**/generated/
+
+# Backup directories
+AURA-backup/
+Copy/
 
 # Other
 *.ipynb_checkpoints

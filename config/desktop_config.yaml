@@ -1,3 +1,4 @@
+# aura/config/desktop_config.yaml
 # Configuration specific to the AURA Desktop application process.
 
 # Desktop UI settings
@@ -14,6 +15,7 @@ services:
     http_address: "localhost:50052" # REST API Port for speech service (cloning/management)
   llm:
     address: "localhost:8080" # LLM wrapper service address
+    model: "mistralai/Mistral-7B-Instruct-v0.1"
   memory:
     address: "localhost:8001" # Mapped host port for memory service (defined in docker-compose.yml)
   knowledge:

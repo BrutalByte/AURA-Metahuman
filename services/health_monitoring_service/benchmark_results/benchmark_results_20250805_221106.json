@@ -1,0 +1,283 @@
+{
+  "metadata": {
+    "timestamp": "2025-08-06T05:11:05.355808",
+    "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "win32",
+    "cpu_count": 20,
+    "memory_total_gb": 31.84522247314453,
+    "total_benchmark_time": 1.2524387836456299
+  },
+  "visualization": {
+    "50": {
+      "graph_data": {
+        "avg_time": 0.0004997730255126953,
+        "min_time": 0.0,
+        "max_time": 0.0009996891021728516,
+        "std_dev": 0.00035344396012545586,
+        "nodes_count": 60,
+        "edges_count": 402
+      },
+      "mermaid": {
+        "avg_time": 0.0008334318796793619,
+        "min_time": 0.0005004405975341797,
+        "max_time": 0.0010013580322265625,
+        "output_size": 19764
+      },
+      "d3_json": {
+        "avg_time": 0.0006666978200276693,
+        "min_time": 0.0005002021789550781,
+        "max_time": 0.0009989738464355469,
+        "output_size": 138907
+      },
+      "statistics": {
+        "avg_time": 0.0004000663757324219,
+        "min_time": 0.0,
+        "max_time": 0.0005018711090087891,
+        "stats_count": 7
+      }
+    },
+    "100": {
+      "graph_data": {
+        "avg_time": 0.0010998249053955078,
+        "min_time": 0.0009965896606445312,
+        "max_time": 0.001504659652709961,
+        "std_dev": 0.00022631763532529416,
+        "nodes_count": 110,
+        "edges_count": 1352
+      },
+      "mermaid": {
+        "avg_time": 0.002000729242960612,
+        "min_time": 0.001997232437133789,
+        "max_time": 0.0020041465759277344,
+        "output_size": 54124
+      },
+      "d3_json": {
+        "avg_time": 0.004332939783732097,
+        "min_time": 0.0014984607696533203,
+        "max_time": 0.009499073028564453,
+        "output_size": 443587
+      },
+      "statistics": {
+        "avg_time": 0.0011986255645751952,
+        "min_time": 0.0009927749633789062,
+        "max_time": 0.0015001296997070312,
+        "stats_count": 7
+      }
+    },
+    "200": {
+      "graph_data": {
+        "avg_time": 0.003241729736328125,
+        "min_time": 0.00299835205078125,
+        "max_time": 0.0035059452056884766,
+        "std_dev": 0.00025248040103620156,
+        "nodes_count": 210,
+        "edges_count": 3352
+      },
+      "mermaid": {
+        "avg_time": 0.00801380475362142,
+        "min_time": 0.005000591278076172,
+        "max_time": 0.013543367385864258,
+        "output_size": 128124
+      },
+      "d3_json": {
+        "avg_time": 0.004666566848754883,
+        "min_time": 0.004499912261962891,
+        "max_time": 0.0049991607666015625,
+        "output_size": 1085187
+      },
+      "statistics": {
+        "avg_time": 0.0033001422882080076,
+        "min_time": 0.002998828887939453,
+        "max_time": 0.004000425338745117,
+        "stats_count": 7
+      }
+    },
+    "500": {
+      "graph_data": {
+        "avg_time": 0.013306617736816406,
+        "min_time": 0.007500171661376953,
+        "max_time": 0.02203083038330078,
+        "std_dev": 0.006202581551711597,
+        "nodes_count": 510,
+        "edges_count": 9352
+      },
+      "mermaid": {
+        "avg_time": 0.038850863774617515,
+        "min_time": 0.0365140438079834,
+        "max_time": 0.04276156425476074,
+        "output_size": 350124
+      },
+      "d3_json": {
+        "avg_time": 0.01901102066040039,
+        "min_time": 0.012998580932617188,
+        "max_time": 0.023027896881103516,
+        "output_size": 3009987
+      },
+      "statistics": {
+        "avg_time": 0.011555147171020509,
+        "min_time": 0.008951902389526367,
+        "max_time": 0.01880502700805664,
+        "stats_count": 7
+      }
+    }
+  },
+  "simulation": {
+    "25": {
+      "model_creation": {
+        "avg_time": 0.0,
+        "min_time": 0.0,
+        "max_time": 0.0
+      },
+      "single_failure": {
+        "avg_time": 0.0053027629852294925,
+        "min_time": 0.004499197006225586,
+        "max_time": 0.0065042972564697266,
+        "avg_affected": 12
+      },
+      "multi_failure": {
+        "avg_time": 0.004029432932535808,
+        "min_time": 0.002999544143676758,
+        "max_time": 0.005002260208129883,
+        "avg_affected": 16.666666666666668
+      },
+      "report_generation": {
+        "avg_time": 0.0,
+        "min_time": 0.0,
+        "max_time": 0.0
+      }
+    },
+    "50": {
+      "model_creation": {
+        "avg_time": 0.00019998550415039061,
+        "min_time": 0.0,
+        "max_time": 0.0005004405975341797
+      },
+      "single_failure": {
+        "avg_time": 0.004999876022338867,
+        "min_time": 0.003999233245849609,
+        "max_time": 0.005999565124511719,
+        "avg_affected": 27
+      },
+      "multi_failure": {
+        "avg_time": 0.006170352300008138,
+        "min_time": 0.0060007572174072266,
+        "max_time": 0.006500244140625,
+        "avg_affected": 41.666666666666664
+      },
+      "report_generation": {
+        "avg_time": 0.0,
+        "min_time": 0.0,
+        "max_time": 0.0
+      }
+    },
+    "100": {
+      "model_creation": {
+        "avg_time": 0.0004999637603759766,
+        "min_time": 0.0,
+        "max_time": 0.0010037422180175781
+      },
+      "single_failure": {
+        "avg_time": 0.01683950424194336,
+        "min_time": 0.008006811141967773,
+        "max_time": 0.023134469985961914,
+        "avg_affected": 57
+      },
+      "multi_failure": {
+        "avg_time": 0.02402075131734212,
+        "min_time": 0.022517919540405273,
+        "max_time": 0.026533842086791992,
+        "avg_affected": 91.66666666666667
+      },
+      "report_generation": {
+        "avg_time": 0.0,
+        "min_time": 0.0,
+        "max_time": 0.0
+      }
+    }
+  },
+  "prediction": {
+    "20": {
+      "data_generation": {
+        "time": 0.000499725341796875,
+        "data_points": 400
+      },
+      "prediction_analysis": {
+        "avg_time": 0.008695205052693685,
+        "min_time": 0.007007122039794922,
+        "max_time": 0.011520624160766602,
+        "predictions_count": 3
+      },
+      "risk_assessment": {
+        "avg_time": 0.0004792213439941406,
+        "min_time": 0.00043773651123046875,
+        "max_time": 0.0004999637603759766
+      }
+    },
+    "50": {
+      "data_generation": {
+        "time": 0.0015003681182861328,
+        "data_points": 1000
+      },
+      "prediction_analysis": {
+        "avg_time": 0.014235814412434896,
+        "min_time": 0.0138702392578125,
+        "max_time": 0.014499664306640625,
+        "predictions_count": 3
+      },
+      "risk_assessment": {
+        "avg_time": 0.00033291180928548175,
+        "min_time": 0.0,
+        "max_time": 0.0004999637603759766
+      }
+    },
+    "100": {
+      "data_generation": {
+        "time": 0.0035009384155273438,
+        "data_points": 2000
+      },
+      "prediction_analysis": {
+        "avg_time": 0.02533570925394694,
+        "min_time": 0.024059295654296875,
+        "max_time": 0.026004314422607422,
+        "predictions_count": 3
+      },
+      "risk_assessment": {
+        "avg_time": 0.0005252361297607422,
+        "min_time": 0.0,
+        "max_time": 0.00107574462890625
+      }
+    }
+  },
+  "memory": {
+    "50": {
+      "initial_memory_mb": 42.98046875,
+      "after_init_mb": 42.98046875,
+      "after_components_mb": 43.30859375,
+      "final_memory_mb": 43.3203125,
+      "init_increase_mb": 0.0,
+      "components_increase_mb": 0.328125,
+      "operations_increase_mb": 0.01171875,
+      "total_increase_mb": 0.33984375
+    },
+    "100": {
+      "initial_memory_mb": 43.3203125,
+      "after_init_mb": 43.3203125,
+      "after_components_mb": 43.6484375,
+      "final_memory_mb": 43.83203125,
+      "init_increase_mb": 0.0,
+      "components_increase_mb": 0.328125,
+      "operations_increase_mb": 0.18359375,
+      "total_increase_mb": 0.51171875
+    },
+    "200": {
+      "initial_memory_mb": 43.83203125,
+      "after_init_mb": 44.4765625,
+      "after_components_mb": 44.828125,
+      "final_memory_mb": 44.83203125,
+      "init_increase_mb": 0.64453125,
+      "components_increase_mb": 0.3515625,
+      "operations_increase_mb": 0.00390625,
+      "total_increase_mb": 1.0
+    }
+  }
+}

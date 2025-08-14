@@ -1,0 +1,310 @@
+# AURA Health Monitoring Service Configuration
+# This file configures the health monitoring and auto-recovery system
+
+# Global monitoring settings
+monitoring:
+  # Default check interval in seconds
+  check_interval: 30
+  
+  # Default timeout for health checks in seconds
+  timeout: 10.0
+  
+  # Number of consecutive failures before triggering recovery
+  failure_threshold: 2
+  
+  # Maximum number of recovery attempts before marking as critical
+  max_recovery_attempts: 3
+  
+  # Enable/disable recovery actions globally
+  recovery_enabled: true
+  
+  # Enable/disable distributed coordination
+  distributed_enabled: false
+
+# Recovery engine configuration
+recovery:
+  # Base backoff time in seconds for exponential backoff
+  base_backoff_seconds: 30
+  
+  # Backoff multiplier for exponential backoff
+  backoff_multiplier: 2.0
+  
+  # Maximum backoff time in seconds
+  max_backoff_seconds: 300
+  
+  # Recovery history retention in hours
+  history_retention_hours: 24
+  
+  # Default recovery strategy priority order
+  strategy_priority:
+    - restart
+    - scale
+    - migrate
+    - failover
+    - degrade
+
+# Service-specific monitoring configuration
+services:
+  llm_service:
+    enabled: true
+    critical: true
+    check_interval: 20
+    timeout: 15.0
+    failure_threshold: 2
+    max_recovery_attempts: 3
+    preferred_strategies:
+      - restart
+      - scale
+      - degrade
+    
+  speech_service:
+    enabled: true
+    critical: false
+    check_interval: 30
+    timeout: 10.0
+    failure_threshold: 2
+    max_recovery_attempts: 2
+    preferred_strategies:
+      - restart
+      - degrade
+    
+  memory_service:
+    enabled: true
+    critical: false
+    check_interval: 30
+    timeout: 12.0
+    failure_threshold: 2
+    max_recovery_attempts: 3
+    degraded_threshold: 1.0  # Response time threshold for degraded status
+    preferred_strategies:
+      - restart
+      - scale
+      - degrade
+    
+  knowledge_service:
+    enabled: true
+    critical: false
+    check_interval: 30
+    timeout: 10.0
+    failure_threshold: 2
+    max_recovery_attempts: 3
+    preferred_strategies:
+      - restart
+      - migrate
+      - degrade
+    
+  search_service:
+    enabled: true
+    critical: false
+    check_interval: 45
+    timeout: 8.0
+    failure_threshold: 3
+    max_recovery_attempts: 2
+    preferred_strategies:
+      - restart
+      - degrade
+    
+  avatar_service:
+    enabled: true
+    critical: false
+    check_interval: 60
+    timeout: 5.0
+    failure_threshold: 2
+    max_recovery_attempts: 2
+    preferred_strategies:
+      - restart
+      - degrade
+    
+  aura_web_server:
+    enabled: true
+    critical: true
+    check_interval: 20
+    timeout: 8.0
+    failure_threshold: 2
+    max_recovery_attempts: 3
+    preferred_strategies:
+      - restart
+      - migrate
+      - degrade
+    
+  docker_mcp_integration:
+    enabled: true
+    critical: false
+    check_interval: 60
+    timeout: 10.0
+    failure_threshold: 2
+    max_recovery_attempts: 2
+    preferred_strategies:
+      - restart
+      - degrade
+
+# Dependency configuration for recovery ordering
+dependencies:
+  # Infrastructure services (recovered first)
+  infrastructure:
+    - neo4j
+    - milvus-standalone
+    - etcd
+    - minio
+  
+  # Core services (recovered second)
+  core:
+    - memory_service
+    - knowledge_service
+    - search_service
+  
+  # AI services (recovered third)
+  ai:
+    - llm_service
+    - speech_service
+  
+  # Interface services (recovered last)
+  interface:
+    - avatar_service
+    - aura_web_server
+    - docker_mcp_integration
+
+# Metrics and analytics configuration
+metrics:
+  # Enable metrics collection
+  enabled: true
+  
+  # Metrics retention period in days
+  retention_days: 7
+  
+  # Metrics collection interval in seconds
+  collection_interval: 60
+  
+  # Enable Prometheus metrics endpoint
+  prometheus_enabled: true
+  
+  # Metrics to collect
+  collect:
+    - response_times
+    - failure_rates
+    - recovery_success_rates
+    - resource_usage
+    - availability_percentages
+
+# Alerting configuration
+alerting:
+  # Enable alerting
+  enabled: true
+  
+  # Alert thresholds
+  thresholds:
+    # System availability threshold (percentage)
+    system_availability: 95.0
+    
+    # Service availability threshold (percentage)
+    service_availability: 90.0
+    
+    # Response time threshold (seconds)
+    response_time: 2.0
+    
+    # Recovery failure rate threshold (percentage)
+    recovery_failure_rate: 20.0
+  
+  # Alert channels (future implementation)
+  channels:
+    - type: log
+      level: warning
+    - type: webhook
+      url: null  # Configure webhook URL if needed
+    - type: email
+      recipients: []  # Configure email recipients if needed
+
+# Distributed coordination configuration (for multi-node deployments)
+distributed:
+  # Node identification
+  node_id: null  # Auto-generated if null
+  
+  # Cluster discovery
+  discovery:
+    enabled: false
+    port: 8098
+    interval: 30
+    timeout: 10
+  
+  # Consensus configuration
+  consensus:
+    enabled: false
+    algorithm: raft
+    election_timeout: 5000
+    heartbeat_interval: 1000
+  
+  # Load balancing
+  load_balancing:
+    enabled: false
+    algorithm: round_robin
+    health_check_interval: 30
+
+# Logging configuration
+logging:
+  # Log level (DEBUG, INFO, WARNING, ERROR, CRITICAL)
+  level: INFO
+  
+  # Enable structured logging
+  structured: true
+  
+  # Log format
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  # Log file configuration
+  file:
+    enabled: false
+    path: "/app/logs/health_monitoring.log"
+    max_size: "10MB"
+    backup_count: 5
+  
+  # Log specific events
+  events:
+    health_checks: true
+    recovery_actions: true
+    service_status_changes: true
+    configuration_changes: true
+    errors: true
+
+# Security configuration
+security:
+  # Enable authentication for API endpoints
+  authentication_enabled: false
+  
+  # API key configuration (future implementation)
+  api_keys:
+    enabled: false
+    keys: []
+  
+  # Rate limiting
+  rate_limiting:
+    enabled: true
+    requests_per_minute: 200
+    burst_size: 50
+  
+  # CORS configuration
+  cors:
+    enabled: true
+    allowed_origins:
+      - "http://localhost:3000"
+      - "http://localhost:8090"
+    allowed_methods:
+      - GET
+      - POST
+      - PUT
+      - DELETE
+    allowed_headers:
+      - "*"
+
+# Development and testing configuration
+development:
+  # Enable development mode features
+  debug_mode: false
+  
+  # Mock external dependencies for testing
+  mock_dependencies: false
+  
+  # Reduce intervals for faster testing
+  fast_intervals: false
+  
+  # Enable additional logging
+  verbose_logging: false

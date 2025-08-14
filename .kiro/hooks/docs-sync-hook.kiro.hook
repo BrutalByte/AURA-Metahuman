@@ -1,0 +1,34 @@
+{
+  "enabled": true,
+  "name": "Documentation Sync",
+  "description": "Monitors Python source files, TypeScript files, configuration files, and other relevant project files for changes and automatically updates documentation in README.md and the docs/ folder to keep documentation in sync with code changes",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.py",
+      "*.ts",
+      "*.tsx",
+      "*.js",
+      "*.jsx",
+      "*.yaml",
+      "*.yml",
+      "*.json",
+      "*.proto",
+      "*.sh",
+      "*.bat",
+      "*.md",
+      "config/*.yaml",
+      "services/**/*.py",
+      "core_modules/**/*.py",
+      "aura_web_ui/src/**/*.ts",
+      "aura_web_ui/src/**/*.tsx",
+      "scripts/*.py",
+      "protos/*.proto"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Source files have been modified in the AURA project. Please review the changes and update the documentation accordingly. Focus on:\n\n1. Update README.md if core functionality, setup instructions, or project overview has changed\n2. Update relevant files in the docs/ folder (API_REFERENCE.md, ARCHITECTURE.md, QUICK_START.md, etc.) based on the specific changes\n3. Ensure documentation reflects any new features, configuration changes, or architectural updates\n4. Update any code examples or usage instructions that may be affected\n5. Maintain consistency between documentation and actual implementation\n\nPlease analyze the changed files and provide updated documentation that accurately reflects the current state of the codebase."
+  }
+}

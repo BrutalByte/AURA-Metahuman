@@ -42,6 +42,15 @@ class ChatCompletionChoice(BaseModel):
     message: Dict[str, Any]
     finish_reason: str
 
+class ChatCompletionRequest(BaseModel):
+    messages: List[Message]
+    model: str
+    temperature: Optional[float] = 0.7
+    max_tokens: Optional[int] = None
+    stream: Optional[bool] = False
+    tools: Optional[List[Dict[str, Any]]] = None
+    tool_choice: Optional[Union[str, Dict[str, Any]]] = None
+
 class ChatCompletionResponse(BaseModel):
     id: str
     object: str = "chat.completion"

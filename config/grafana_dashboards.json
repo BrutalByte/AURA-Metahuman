@@ -1,0 +1,218 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "AURA System Overview",
+    "tags": ["aura", "monitoring"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1,
+        "title": "System Health Overview",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "aura_service_health_status",
+            "legendFormat": "{{service}}"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "thresholds": {
+              "steps": [
+                {
+                  "color": "red",
+                  "value": 0
+                },
+                {
+                  "color": "green",
+                  "value": 1
+                }
+              ]
+            }
+          }
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": 2,
+        "title": "HTTP Request Rate",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(aura_http_requests_total[5m])",
+            "legendFormat": "{{service}} - {{method}} {{endpoint}}"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Requests/sec"
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 0
+        }
+      },
+      {
+        "id": 3,
+        "title": "Response Time Distribution",
+        "type": "heatmap",
+        "targets": [
+          {
+            "expr": "rate(aura_http_request_duration_seconds_bucket[5m])",
+            "legendFormat": "{{le}}"
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 24,
+          "x": 0,
+          "y": 8
+        }
+      },
+      {
+        "id": 4,
+        "title": "System Resource Usage",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "aura_system_cpu_usage_percent",
+            "legendFormat": "CPU %"
+          },
+          {
+            "expr": "aura_system_memory_usage_percent",
+            "legendFormat": "Memory %"
+          },
+          {
+            "expr": "aura_system_disk_usage_percent",
+            "legendFormat": "Disk %"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Percentage",
+            "max": 100,
+            "min": 0
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 16
+        }
+      },
+      {
+        "id": 5,
+        "title": "Cache Hit Rates",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "aura_cache_hit_rate",
+            "legendFormat": "{{cache_id}} - {{level}}"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Hit Rate",
+            "max": 1,
+            "min": 0
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 16
+        }
+      },
+      {
+        "id": 6,
+        "title": "LLM Performance",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(aura_llm_tokens_processed_total[5m])",
+            "legendFormat": "Tokens/sec - {{model}}"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Tokens/sec"
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 24
+        }
+      },
+      {
+        "id": 7,
+        "title": "Connection Pool Status",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "aura_connection_pool_active",
+            "legendFormat": "Active - {{pool_id}}"
+          },
+          {
+            "expr": "aura_connection_pool_idle",
+            "legendFormat": "Idle - {{pool_id}}"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Connections"
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 24
+        }
+      },
+      {
+        "id": 8,
+        "title": "Error Rate",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(aura_http_requests_total{status_code=~\"4..|5..\"}[5m]) / rate(aura_http_requests_total[5m])",
+            "legendFormat": "Error Rate - {{service}}"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Error Rate",
+            "max": 1,
+            "min": 0
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 24,
+          "x": 0,
+          "y": 32
+        }
+      }
+    ],
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "refresh": "5s"
+  }
+}

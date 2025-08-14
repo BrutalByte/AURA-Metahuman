@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package aura.knowledge;
+
+// Service for managing and querying the knowledge base.
+service KnowledgeService {
+  // Adds a document to the knowledge base.
+  rpc AddDocument(AddDocumentRequest) returns (AddDocumentResponse);
+
+  // Searches the knowledge base for relevant documents.
+  rpc Search(SearchRequest) returns (SearchResponse);
+}
+
+// A document to be added to the knowledge base.
+message Document {
+  string id = 1;      // A unique identifier for the document.
+  string content = 2; // The content of the document.
+  map<string, string> metadata = 3; // Additional metadata for the document.
+}
+
+// Request to add a document to the knowledge base.
+message AddDocumentRequest {
+  Document document = 1;
+}
+
+// Response after adding a document.
+message AddDocumentResponse {
+  string id = 1;      // The ID of the added document.
+  bool success = 2;   // Whether the document was added successfully.
+}
+
+// Request to search the knowledge base.
+message SearchRequest {
+  string query = 1;     // The search query.
+  int32 top_k = 2;      // The number of results to return.
+}
+
+// A search result.
+message SearchResult {
+  Document document = 1;
+  float score = 2;      // The relevance score of the result.
+}
+
+// Response from a search query.
+message SearchResponse {
+  repeated SearchResult results = 1;
+}

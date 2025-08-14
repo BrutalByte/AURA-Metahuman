@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package aura.llm;
+
+// Service for interacting with Large Language Models.
+service LLMService {
+  // Generates a chat completion based on a series of messages.
+  rpc ChatCompletion(ChatCompletionRequest) returns (ChatCompletionResponse);
+
+  // Generates a chat completion and streams the response back.
+  rpc ChatCompletionStream(ChatCompletionRequest) returns (stream ChatCompletionResponse);
+}
+
+// A single message in a chat conversation.
+message Message {
+  string role = 1;    // The role of the message author (e.g., "user", "assistant", "system").
+  string content = 2; // The content of the message.
+}
+
+// Request for a chat completion.
+message ChatCompletionRequest {
+  repeated Message messages = 1; // A list of messages comprising the conversation so far.
+  string model = 2;             // The ID of the model to use for this request.
+  float temperature = 3;        // Sampling temperature to use, between 0 and 2.
+  int32 max_tokens = 4;         // The maximum number of tokens to generate in the completion.
+  bool stream = 5;              // If true, the response will be streamed.
+}
+
+// Response for a chat completion.
+message ChatCompletionResponse {
+  string id = 1;      // A unique identifier for the chat completion.
+  string object = 2;  // The object type, which is always "chat.completion".
+  int64 created = 3;  // The Unix timestamp (in seconds) of when the chat completion was created.
+  string model = 4;   // The model used for the chat completion.
+
+  message Choice {
+    int32 index = 1;
+    Message message = 2;
+    string finish_reason = 3;
+  }
+
+  repeated Choice choices = 5;
+}

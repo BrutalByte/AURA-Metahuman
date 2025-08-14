@@ -1,0 +1,7 @@
+# aura/config/memory_config.yaml
+# Optional overrides for memory_service if not set by env vars.
+
+# service_port: 8000
+# chroma_path: "/app/data" # Path inside container for ChromaDB data
+# embedding_model: "all-MiniLM-L6-v2" # Sentence Transformer model name
+# collection_name: "aura_memory" # Name of the ChromaDB collection

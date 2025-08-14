@@ -1,0 +1,42 @@
+# Core dependencies
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.5.0
+pydantic-settings==2.1.0
+
+# HTTP client for health checks
+httpx==0.25.2
+aiohttp==3.9.1
+
+# WebSocket support
+websockets==12.0
+
+# Docker integration
+docker==6.1.3
+
+# Data processing and analysis
+pandas==2.1.4
+numpy==1.24.4
+
+# Time series and metrics
+prometheus-client==0.19.0
+
+# Logging and monitoring
+structlog==23.2.0
+
+# Configuration management
+pyyaml==6.0.1
+python-dotenv==1.0.0
+
+# Async utilities
+asyncio-mqtt==0.16.1
+
+# Testing dependencies
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-mock==3.12.0
+
+# Development dependencies
+black==23.11.0
+flake8==6.1.0
+mypy==1.7.1

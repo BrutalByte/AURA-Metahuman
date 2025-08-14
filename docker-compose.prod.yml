@@ -1,0 +1,84 @@
+# Docker Compose configuration for production environment
+# Use with: docker-compose -f docker-compose.yml -f docker-compose.prod.yml up
+
+version: '3.8'
+
+services:
+  docker_mcp_integration:
+    # Production-specific overrides
+    environment:
+      - ENVIRONMENT=production
+      - DEBUG=false
+      - LOG_LEVEL=INFO
+      - MONITORING__LOG_LEVEL=INFO
+      - SECURITY__VERIFY_CERTIFICATES=true
+      - MCP__VERIFY_CERTIFICATES=true
+      - SECURITY__RATE_LIMITING__REQUESTS_PER_MINUTE=200
+      - CACHE__TTL=600
+      - CACHE__MAX_SIZE=5000
+    
+    # Production resource limits
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '1.0'
+        reservations:
+          memory: 512M
+          cpus: '0.5'
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 120s
+    
+    # Production health check
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8096/health"]
+      interval: 60s
+      timeout: 15s
+      retries: 3
+      start_period: 60s
+    
+    # Production logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    
+    # Security hardening for production
+    security_opt:
+      - no-new-privileges:true
+      - apparmor:docker-default
+    read_only: false  # Still need write access for cache and logs
+    tmpfs:
+      - /tmp:noexec,nosuid,size=100m
+    
+    # Production-specific volumes (external storage)
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - docker_mcp_cache_prod:/app/cache
+      - docker_mcp_config_prod:/app/config
+      - docker_mcp_logs_prod:/app/logs
+      - ./config/docker_mcp_config.yaml:/app/config/docker_mcp_config.yaml:ro
+
+volumes:
+  docker_mcp_cache_prod:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /opt/aura/volumes/docker_mcp/cache
+  docker_mcp_config_prod:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /opt/aura/volumes/docker_mcp/config
+  docker_mcp_logs_prod:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /opt/aura/volumes/docker_mcp/logs

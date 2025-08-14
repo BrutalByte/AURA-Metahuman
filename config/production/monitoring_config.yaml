@@ -1,0 +1,518 @@
+# Production Monitoring Configuration for Dependency Manager Enhancements
+
+# Service Configuration
+service:
+  name: "dependency-manager-enhanced"
+  version: "2.0.0"
+  environment: "production"
+  instance_id: "${INSTANCE_ID:-default}"
+
+# Metrics Collection Configuration
+metrics:
+  collection_interval: 30  # seconds
+  retention_period: "7d"
+  max_buffer_size: 50000
+  
+  # Prometheus configuration
+  prometheus:
+    enabled: true
+    port: 9090
+    path: "/metrics"
+    scrape_interval: "15s"
+    
+  # Custom metrics
+  custom_metrics:
+    - name: "dependency_graph_complexity"
+      type: "gauge"
+      description: "Complexity score of dependency graph"
+      labels: ["service", "environment"]
+    
+    - name: "prediction_accuracy_score"
+      type: "gauge"
+      description: "Accuracy score of dependency predictions"
+      labels: ["model", "service"]
+    
+    - name: "simulation_execution_time"
+      type: "histogram"
+      description: "Time taken to execute dependency simulations"
+      buckets: [0.1, 0.5, 1.0, 2.0, 5.0, 10.0, 30.0, 60.0]
+      labels: ["scenario_type"]
+
+# Observability Dashboard Configuration
+dashboard:
+  enabled: true
+  port: 8099
+  host: "0.0.0.0"
+  
+  # Authentication
+  auth:
+    enabled: true
+    type: "basic"  # basic, oauth, jwt
+    users:
+      - username: "admin"
+        password_hash: "${ADMIN_PASSWORD_HASH}"
+        roles: ["admin", "viewer"]
+      - username: "viewer"
+        password_hash: "${VIEWER_PASSWORD_HASH}"
+        roles: ["viewer"]
+  
+  # Dashboard widgets
+  widgets:
+    refresh_interval: 30  # seconds
+    max_data_points: 1000
+    
+    # Widget configurations
+    system_overview:
+      enabled: true
+      position: {x: 0, y: 0, width: 12, height: 4}
+    
+    dependency_metrics:
+      enabled: true
+      position: {x: 0, y: 4, width: 6, height: 6}
+    
+    prediction_metrics:
+      enabled: true
+      position: {x: 6, y: 4, width: 6, height: 6}
+    
+    simulation_metrics:
+      enabled: true
+      position: {x: 0, y: 10, width: 12, height: 6}
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "json"
+  
+  # Console logging
+  console:
+    enabled: true
+    level: "INFO"
+  
+  # File logging
+  file:
+    enabled: true
+    path: "/var/log/aura/dependency-manager-enhanced.log"
+    max_size: "100MB"
+    backup_count: 10
+    rotation: "daily"
+  
+  # Structured logging
+  structured:
+    enabled: true
+    path: "/var/log/aura/dependency-manager-enhanced.json"
+    max_size: "100MB"
+    backup_count: 10
+  
+  # Error logging
+  error:
+    enabled: true
+    path: "/var/log/aura/dependency-manager-errors.log"
+    max_size: "50MB"
+    backup_count: 20
+    level: "ERROR"
+  
+  # Log shipping
+  shipping:
+    enabled: true
+    interval: 60  # seconds
+    
+    # Elasticsearch
+    elasticsearch:
+      enabled: "${ELASTICSEARCH_ENABLED:-false}"
+      url: "${ELASTICSEARCH_URL:-http://localhost:9200}"
+      index: "aura-dependency-manager"
+      username: "${ELASTICSEARCH_USERNAME:-}"
+      password: "${ELASTICSEARCH_PASSWORD:-}"
+    
+    # Webhook
+    webhook:
+      enabled: "${WEBHOOK_LOGGING_ENABLED:-false}"
+      url: "${WEBHOOK_LOGGING_URL:-}"
+      headers:
+        Authorization: "Bearer ${WEBHOOK_TOKEN:-}"
+    
+    # Syslog
+    syslog:
+      enabled: "${SYSLOG_ENABLED:-false}"
+      host: "${SYSLOG_HOST:-localhost}"
+      port: "${SYSLOG_PORT:-514}"
+      facility: "local0"
+
+# Distributed Tracing Configuration
+tracing:
+  enabled: true
+  service_name: "dependency-manager-enhanced"
+  
+  # Jaeger configuration
+  jaeger:
+    enabled: "${JAEGER_ENABLED:-false}"
+    agent_host: "${JAEGER_AGENT_HOST:-localhost}"
+    agent_port: "${JAEGER_AGENT_PORT:-6831}"
+    collector_endpoint: "${JAEGER_COLLECTOR_ENDPOINT:-}"
+    
+  # Zipkin configuration
+  zipkin:
+    enabled: "${ZIPKIN_ENABLED:-false}"
+    endpoint: "${ZIPKIN_ENDPOINT:-http://localhost:9411/api/v2/spans}"
+  
+  # Sampling configuration
+  sampling:
+    type: "probabilistic"  # const, probabilistic, rate_limiting
+    param: 0.1  # 10% sampling rate
+
+# Performance Monitoring Configuration
+performance:
+  monitoring_interval: 30  # seconds
+  enable_profiling: true
+  enable_memory_tracking: true
+  
+  # Alert thresholds
+  alert_thresholds:
+    cpu_usage_percent:
+      threshold: 80
+      condition: "greater_than"
+      severity: "warning"
+      duration: 300  # 5 minutes
+    
+    memory_usage_percent:
+      threshold: 85
+      condition: "greater_than"
+      severity: "warning"
+      duration: 300
+    
+    disk_usage_percent:
+      threshold: 90
+      condition: "greater_than"
+      severity: "critical"
+      duration: 60
+    
+    process_memory_rss_mb:
+      threshold: 2000
+      condition: "greater_than"
+      severity: "warning"
+      duration: 600
+    
+    prediction_accuracy:
+      threshold: 0.7
+      condition: "less_than"
+      severity: "warning"
+      duration: 1800  # 30 minutes
+    
+    simulation_failure_rate:
+      threshold: 0.2
+      condition: "greater_than"
+      severity: "warning"
+      duration: 600
+    
+    api_response_time_p95:
+      threshold: 2.0
+      condition: "greater_than"
+      severity: "warning"
+      duration: 300
+    
+    error_rate:
+      threshold: 0.05  # 5%
+      condition: "greater_than"
+      severity: "critical"
+      duration: 180
+
+# Alerting Configuration
+alerting:
+  enabled: true
+  
+  # Email alerts
+  email:
+    enabled: "${EMAIL_ALERTS_ENABLED:-false}"
+    smtp_host: "${SMTP_HOST:-}"
+    smtp_port: "${SMTP_PORT:-587}"
+    smtp_username: "${SMTP_USERNAME:-}"
+    smtp_password: "${SMTP_PASSWORD:-}"
+    from_address: "${ALERT_FROM_EMAIL:-alerts@aura.local}"
+    to_addresses:
+      - "${ALERT_TO_EMAIL:-admin@aura.local}"
+    
+    # Email templates
+    templates:
+      critical: "critical_alert_template.html"
+      warning: "warning_alert_template.html"
+      info: "info_alert_template.html"
+  
+  # Slack alerts
+  slack:
+    enabled: "${SLACK_ALERTS_ENABLED:-false}"
+    webhook_url: "${SLACK_WEBHOOK_URL:-}"
+    channel: "${SLACK_CHANNEL:-#alerts}"
+    username: "AURA Dependency Manager"
+    icon_emoji: ":warning:"
+  
+  # PagerDuty integration
+  pagerduty:
+    enabled: "${PAGERDUTY_ENABLED:-false}"
+    integration_key: "${PAGERDUTY_INTEGRATION_KEY:-}"
+    service_key: "${PAGERDUTY_SERVICE_KEY:-}"
+  
+  # Webhook alerts
+  webhook:
+    enabled: "${WEBHOOK_ALERTS_ENABLED:-false}"
+    url: "${WEBHOOK_ALERTS_URL:-}"
+    headers:
+      Authorization: "Bearer ${WEBHOOK_ALERTS_TOKEN:-}"
+      Content-Type: "application/json"
+  
+  # Alert rules
+  rules:
+    - name: "High CPU Usage"
+      condition: "cpu_usage_percent > 80"
+      severity: "warning"
+      duration: "5m"
+      message: "CPU usage is above 80% for more than 5 minutes"
+      
+    - name: "Critical Memory Usage"
+      condition: "memory_usage_percent > 95"
+      severity: "critical"
+      duration: "1m"
+      message: "Memory usage is critically high"
+      
+    - name: "Disk Space Low"
+      condition: "disk_usage_percent > 90"
+      severity: "critical"
+      duration: "1m"
+      message: "Disk space is running low"
+      
+    - name: "High Error Rate"
+      condition: "error_rate > 0.05"
+      severity: "critical"
+      duration: "3m"
+      message: "Error rate is above 5%"
+      
+    - name: "Prediction Accuracy Low"
+      condition: "prediction_accuracy < 0.7"
+      severity: "warning"
+      duration: "30m"
+      message: "Prediction accuracy has dropped below 70%"
+      
+    - name: "Simulation Failures High"
+      condition: "simulation_failure_rate > 0.2"
+      severity: "warning"
+      duration: "10m"
+      message: "Simulation failure rate is above 20%"
+
+# Health Check Configuration
+health_checks:
+  enabled: true
+  port: 8098
+  path: "/health"
+  
+  # Individual health checks
+  checks:
+    - name: "database_connection"
+      type: "database"
+      timeout: 5
+      interval: 30
+      
+    - name: "redis_connection"
+      type: "redis"
+      timeout: 3
+      interval: 30
+      
+    - name: "external_api"
+      type: "http"
+      url: "${EXTERNAL_API_URL:-http://localhost:8080/health}"
+      timeout: 10
+      interval: 60
+      
+    - name: "disk_space"
+      type: "disk"
+      path: "/"
+      threshold: 90
+      interval: 60
+      
+    - name: "memory_usage"
+      type: "memory"
+      threshold: 90
+      interval: 30
+
+# Security Configuration
+security:
+  # API security
+  api:
+    rate_limiting:
+      enabled: true
+      requests_per_minute: 1000
+      burst_size: 100
+    
+    cors:
+      enabled: true
+      allowed_origins:
+        - "${FRONTEND_URL:-http://localhost:3000}"
+        - "${DASHBOARD_URL:-http://localhost:8099}"
+      allowed_methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+      allowed_headers: ["Content-Type", "Authorization"]
+    
+    authentication:
+      enabled: true
+      type: "jwt"  # jwt, basic, oauth
+      secret_key: "${JWT_SECRET_KEY}"
+      token_expiry: 3600  # 1 hour
+  
+  # TLS configuration
+  tls:
+    enabled: "${TLS_ENABLED:-false}"
+    cert_file: "${TLS_CERT_FILE:-/etc/ssl/certs/aura.crt}"
+    key_file: "${TLS_KEY_FILE:-/etc/ssl/private/aura.key}"
+    ca_file: "${TLS_CA_FILE:-}"
+
+# Database Configuration
+database:
+  # Primary database
+  primary:
+    type: "postgresql"
+    host: "${DB_HOST:-localhost}"
+    port: "${DB_PORT:-5432}"
+    database: "${DB_NAME:-aura_dependency_manager}"
+    username: "${DB_USERNAME:-aura}"
+    password: "${DB_PASSWORD}"
+    
+    # Connection pool
+    pool:
+      min_connections: 5
+      max_connections: 20
+      connection_timeout: 30
+      idle_timeout: 300
+    
+    # SSL configuration
+    ssl:
+      enabled: "${DB_SSL_ENABLED:-false}"
+      mode: "${DB_SSL_MODE:-require}"
+      cert_file: "${DB_SSL_CERT:-}"
+      key_file: "${DB_SSL_KEY:-}"
+      ca_file: "${DB_SSL_CA:-}"
+  
+  # Redis for caching
+  redis:
+    host: "${REDIS_HOST:-localhost}"
+    port: "${REDIS_PORT:-6379}"
+    database: "${REDIS_DB:-0}"
+    password: "${REDIS_PASSWORD:-}"
+    
+    # Connection pool
+    pool:
+      max_connections: 20
+      connection_timeout: 5
+      socket_timeout: 5
+
+# Cache Configuration
+cache:
+  enabled: true
+  default_ttl: 300  # 5 minutes
+  
+  # Cache backends
+  backends:
+    - name: "redis"
+      type: "redis"
+      priority: 1
+      
+    - name: "memory"
+      type: "memory"
+      priority: 2
+      max_size: "100MB"
+  
+  # Cache policies
+  policies:
+    dependency_graph:
+      ttl: 600  # 10 minutes
+      backend: "redis"
+      
+    predictions:
+      ttl: 1800  # 30 minutes
+      backend: "redis"
+      
+    simulations:
+      ttl: 3600  # 1 hour
+      backend: "redis"
+      
+    metrics:
+      ttl: 60  # 1 minute
+      backend: "memory"
+
+# Feature Flags
+feature_flags:
+  enhanced_visualization: true
+  predictive_analysis: true
+  simulation_engine: true
+  adaptive_learning: true
+  real_time_monitoring: true
+  advanced_alerting: true
+  performance_profiling: true
+  distributed_tracing: true
+  auto_scaling: false  # Disabled in initial release
+  ml_optimization: false  # Disabled in initial release
+
+# Resource Limits
+resources:
+  # Memory limits
+  memory:
+    max_heap_size: "${MAX_HEAP_SIZE:-2g}"
+    max_direct_memory: "${MAX_DIRECT_MEMORY:-1g}"
+  
+  # CPU limits
+  cpu:
+    max_threads: "${MAX_THREADS:-50}"
+    thread_pool_size: "${THREAD_POOL_SIZE:-20}"
+  
+  # I/O limits
+  io:
+    max_connections: "${MAX_CONNECTIONS:-1000}"
+    connection_timeout: "${CONNECTION_TIMEOUT:-30}"
+    read_timeout: "${READ_TIMEOUT:-30}"
+    write_timeout: "${WRITE_TIMEOUT:-30}"
+
+# Backup Configuration
+backup:
+  enabled: true
+  
+  # Database backup
+  database:
+    enabled: true
+    schedule: "0 2 * * *"  # Daily at 2 AM
+    retention_days: 30
+    compression: true
+    encryption: true
+    
+  # Configuration backup
+  configuration:
+    enabled: true
+    schedule: "0 1 * * *"  # Daily at 1 AM
+    retention_days: 90
+    
+  # Logs backup
+  logs:
+    enabled: true
+    schedule: "0 3 * * 0"  # Weekly on Sunday at 3 AM
+    retention_weeks: 12
+    compression: true
+
+# Maintenance Configuration
+maintenance:
+  # Scheduled maintenance windows
+  windows:
+    - name: "weekly_maintenance"
+      schedule: "0 4 * * 0"  # Sunday at 4 AM
+      duration: 120  # 2 hours
+      
+    - name: "monthly_maintenance"
+      schedule: "0 2 1 * *"  # First day of month at 2 AM
+      duration: 240  # 4 hours
+  
+  # Maintenance tasks
+  tasks:
+    - name: "cleanup_old_logs"
+      schedule: "0 1 * * *"  # Daily at 1 AM
+      retention_days: 30
+      
+    - name: "optimize_database"
+      schedule: "0 3 * * 0"  # Weekly on Sunday at 3 AM
+      
+    - name: "update_dependencies"
+      schedule: "0 2 * * 1"  # Weekly on Monday at 2 AM
+      auto_approve: false

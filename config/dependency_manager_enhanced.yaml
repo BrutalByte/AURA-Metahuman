@@ -1,0 +1,519 @@
+# Enhanced Dependency Manager Configuration
+# This configuration file controls all aspects of the enhanced dependency management system
+
+# Core dependency manager settings
+dependency_manager:
+  # Enable/disable enhanced features
+  features:
+    visualization: true
+    prediction: true
+    simulation: true
+    adaptive_learning: true
+    configuration_api: true
+  
+  # Database configuration for dependency storage
+  database:
+    # Neo4j configuration for graph storage
+    neo4j:
+      uri: "${NEO4J_URI:-bolt://localhost:7687}"
+      username: "${NEO4J_USER:-neo4j}"
+      password: "${NEO4J_PASSWORD:-password}"
+      database: "${NEO4J_DATABASE:-aura_dependencies}"
+      connection_pool_size: 10
+      connection_timeout: 30
+      max_retry_time: 30
+    
+    # Vector database for similarity search (optional)
+    vector_db:
+      enabled: false
+      provider: "milvus"  # milvus, chroma, or pinecone
+      connection_string: "${VECTOR_DB_URI:-localhost:19530}"
+  
+  # Service registry integration
+  service_registry:
+    provider: "consul"  # consul, etcd, or kubernetes
+    connection_string: "${SERVICE_REGISTRY_URI:-localhost:8500}"
+    refresh_interval: 30  # seconds
+    health_check_interval: 10  # seconds
+  
+  # Metrics collection configuration
+  metrics:
+    provider: "prometheus"  # prometheus, influxdb, or custom
+    endpoint: "${METRICS_ENDPOINT:-http://localhost:9090}"
+    collection_interval: 15  # seconds
+    retention_days: 30
+    batch_size: 100
+
+# Dependency visualization settings
+visualization:
+  # Graph generation settings
+  graph:
+    max_nodes: 500
+    max_edges: 1000
+    layout_algorithm: "force"  # force, hierarchical, circular
+    highlight_critical: true
+    show_metrics: false
+    enable_clustering: true
+  
+  # Mermaid diagram settings
+  mermaid:
+    direction: "TD"  # TD, LR, BT, RL
+    include_labels: true
+    highlight_critical: true
+    max_nodes: 100
+  
+  # D3.js settings
+  d3:
+    width: 800
+    height: 600
+    force_strength: -300
+    link_distance: 100
+    collision_radius: 20
+    enable_zoom: true
+    enable_pan: true
+  
+  # Caching settings
+  cache:
+    enabled: true
+    ttl: 300  # seconds
+    max_size: 1000  # number of cached graphs
+
+# Prediction engine configuration
+prediction:
+  # Model settings
+  models:
+    # Anomaly detection model
+    anomaly_detection:
+      algorithm: "isolation_forest"  # isolation_forest, one_class_svm, local_outlier_factor
+      contamination: 0.1  # expected proportion of anomalies
+      n_estimators: 100
+      random_state: 42
+    
+    # Time series forecasting
+    time_series:
+      algorithm: "arima"  # arima, lstm, prophet
+      forecast_horizon: 60  # minutes
+      confidence_interval: 0.95
+    
+    # Classification model for failure types
+    classification:
+      algorithm: "random_forest"  # random_forest, gradient_boosting, neural_network
+      n_estimators: 100
+      max_depth: 10
+  
+  # Training settings
+  training:
+    # Minimum data requirements
+    min_data_points: 100
+    min_observation_days: 7
+    
+    # Training schedule
+    auto_retrain: true
+    retrain_interval_hours: 24
+    retrain_threshold: 0.1  # retrain if accuracy drops below this
+    
+    # Feature engineering
+    feature_window_minutes: 60
+    feature_aggregations: ["mean", "std", "max", "p95"]
+  
+  # Prediction settings
+  prediction:
+    # Confidence thresholds
+    min_confidence: 0.5
+    high_confidence: 0.8
+    
+    # Time windows
+    default_window_minutes: 60
+    max_window_minutes: 1440  # 24 hours
+    
+    # Alert thresholds
+    high_risk_threshold: 0.8
+    medium_risk_threshold: 0.5
+    
+    # Prediction frequency
+    update_interval: 300  # seconds
+    batch_size: 50
+  
+  # Performance settings
+  performance:
+    max_concurrent_predictions: 10
+    prediction_timeout: 30  # seconds
+    cache_predictions: true
+    cache_ttl: 300  # seconds
+
+# Simulation engine configuration
+simulation:
+  # Execution settings
+  execution:
+    max_concurrent_simulations: 3
+    max_simulation_duration: 240  # minutes
+    default_time_step: 1  # minutes
+    max_cascade_depth: 10
+  
+  # Failure propagation settings
+  propagation:
+    # Base propagation probabilities by failure type
+    failure_probabilities:
+      complete_failure: 0.8
+      performance_degradation: 0.3
+      intermittent_failure: 0.2
+      resource_exhaustion: 0.5
+      network_partition: 0.6
+    
+    # Dependency type multipliers
+    dependency_multipliers:
+      HARD: 1.0
+      SOFT: 0.5
+      OPTIONAL: 0.1
+    
+    # Propagation delay settings
+    propagation_delay:
+      min_seconds: 30
+      max_seconds: 300
+      variance: 0.2
+  
+  # Recovery settings
+  recovery:
+    # Recovery probabilities by strategy
+    strategy_probabilities:
+      restart: 0.7
+      scale_up: 0.8
+      failover: 0.9
+      circuit_breaker: 0.6
+      manual_intervention: 0.95
+    
+    # Recovery time settings
+    recovery_times:
+      restart: 120  # seconds
+      scale_up: 300
+      failover: 180
+      circuit_breaker: 60
+      manual_intervention: 900
+  
+  # Storage settings
+  storage:
+    max_stored_simulations: 1000
+    cleanup_after_days: 90
+    compress_old_results: true
+    compression_after_days: 30
+
+# Adaptive learning configuration
+adaptive_learning:
+  # Observation settings
+  observation:
+    # Data collection
+    collect_interactions: true
+    collect_failures: true
+    collect_performance_metrics: true
+    
+    # Observation windows
+    short_term_window_hours: 24
+    medium_term_window_days: 7
+    long_term_window_days: 30
+    
+    # Minimum observation requirements
+    min_interactions: 100
+    min_observation_hours: 72
+  
+  # Pattern analysis settings
+  analysis:
+    # Failure pattern detection
+    failure_correlation_threshold: 0.7
+    pattern_significance_threshold: 0.05
+    
+    # Dependency strength analysis
+    interaction_frequency_threshold: 0.1
+    fallback_success_threshold: 0.8
+    
+    # Change detection
+    change_detection_sensitivity: 0.1
+    trend_analysis_window_days: 14
+  
+  # Suggestion generation settings
+  suggestions:
+    # Confidence thresholds
+    min_confidence: 0.7
+    high_confidence: 0.9
+    
+    # Suggestion types
+    enable_type_changes: true
+    enable_criticality_changes: true
+    enable_new_dependencies: true
+    enable_dependency_removal: true
+    
+    # Safety limits
+    max_suggestions_per_day: 10
+    max_criticality_change: 0.3
+    require_approval_for_critical: true
+  
+  # Learning settings
+  learning:
+    # Feedback incorporation
+    incorporate_approvals: true
+    incorporate_rejections: true
+    learn_from_outcomes: true
+    
+    # Model updates
+    update_frequency_hours: 6
+    batch_update_size: 100
+    
+    # Performance tracking
+    track_suggestion_accuracy: true
+    track_false_positive_rate: true
+
+# API configuration
+api:
+  # Server settings
+  server:
+    host: "${API_HOST:-0.0.0.0}"
+    port: "${API_PORT:-8098}"
+    workers: "${API_WORKERS:-4}"
+    
+  # Security settings
+  security:
+    enable_authentication: true
+    jwt_secret: "${JWT_SECRET:-your-secret-key}"
+    jwt_expiration_hours: 24
+    
+    # Rate limiting
+    rate_limiting:
+      enabled: true
+      requests_per_minute: 100
+      burst_size: 20
+    
+    # CORS settings
+    cors:
+      enabled: true
+      allowed_origins: ["http://localhost:3000", "http://localhost:8080"]
+      allowed_methods: ["GET", "POST", "PUT", "DELETE"]
+      allowed_headers: ["Authorization", "Content-Type"]
+  
+  # Request/response settings
+  request:
+    max_request_size: "10MB"
+    request_timeout: 30  # seconds
+    
+  # Pagination defaults
+  pagination:
+    default_limit: 50
+    max_limit: 1000
+
+# Logging configuration
+logging:
+  # Log levels
+  level: "${LOG_LEVEL:-INFO}"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  
+  # Log format
+  format: "json"  # json, text
+  
+  # Log destinations
+  handlers:
+    console:
+      enabled: true
+      level: "INFO"
+    
+    file:
+      enabled: true
+      level: "DEBUG"
+      filename: "logs/dependency_manager.log"
+      max_size: "100MB"
+      backup_count: 5
+      rotation: "time"  # time, size
+    
+    syslog:
+      enabled: false
+      address: "localhost:514"
+      facility: "local0"
+  
+  # Component-specific logging
+  loggers:
+    dependency_manager: "INFO"
+    prediction_engine: "INFO"
+    simulation_engine: "INFO"
+    adaptive_learning: "INFO"
+    api: "INFO"
+    database: "WARNING"
+
+# Monitoring and alerting
+monitoring:
+  # Health checks
+  health_checks:
+    enabled: true
+    interval: 30  # seconds
+    timeout: 10  # seconds
+    
+    # Component health checks
+    components:
+      database: true
+      service_registry: true
+      metrics_collector: true
+      prediction_models: true
+  
+  # Metrics export
+  metrics:
+    enabled: true
+    endpoint: "/metrics"
+    include_system_metrics: true
+    include_business_metrics: true
+  
+  # Alerting
+  alerts:
+    enabled: true
+    
+    # Alert channels
+    channels:
+      email:
+        enabled: false
+        smtp_server: "smtp.example.com"
+        smtp_port: 587
+        username: "${SMTP_USER}"
+        password: "${SMTP_PASSWORD}"
+        from_address: "alerts@example.com"
+        to_addresses: ["admin@example.com"]
+      
+      slack:
+        enabled: false
+        webhook_url: "${SLACK_WEBHOOK_URL}"
+        channel: "#alerts"
+      
+      webhook:
+        enabled: false
+        url: "${ALERT_WEBHOOK_URL}"
+        timeout: 10
+    
+    # Alert rules
+    rules:
+      high_risk_prediction:
+        enabled: true
+        threshold: 0.8
+        channels: ["email", "slack"]
+      
+      simulation_failure:
+        enabled: true
+        channels: ["email"]
+      
+      system_degradation:
+        enabled: true
+        threshold: 0.7
+        channels: ["slack", "webhook"]
+
+# Performance tuning
+performance:
+  # Connection pooling
+  connection_pools:
+    database: 10
+    service_registry: 5
+    metrics_collector: 5
+  
+  # Caching
+  caching:
+    enabled: true
+    backend: "redis"  # redis, memory, memcached
+    connection_string: "${REDIS_URL:-redis://localhost:6379/0}"
+    default_ttl: 300  # seconds
+    max_memory: "256MB"
+  
+  # Async processing
+  async_processing:
+    enabled: true
+    max_workers: 10
+    queue_size: 1000
+    
+    # Task queues
+    queues:
+      predictions: 5
+      simulations: 2
+      learning: 3
+  
+  # Resource limits
+  resources:
+    max_memory_mb: 2048
+    max_cpu_percent: 80
+    max_disk_usage_percent: 90
+
+# Development and debugging
+development:
+  # Debug settings
+  debug: "${DEBUG:-false}"
+  profiling: false
+  
+  # Testing
+  testing:
+    mock_external_services: false
+    test_data_enabled: false
+    
+  # Development tools
+  tools:
+    enable_swagger: true
+    enable_debug_endpoints: false
+    enable_metrics_dashboard: true
+
+# Feature flags
+feature_flags:
+  # Experimental features
+  experimental:
+    advanced_ml_models: false
+    real_time_streaming: false
+    multi_tenant_support: false
+  
+  # Gradual rollout
+  rollout:
+    prediction_engine_v2: 0.0  # percentage of traffic
+    new_visualization_engine: 0.0
+    enhanced_simulation: 0.0
+  
+  # A/B testing
+  ab_testing:
+    enabled: false
+    experiments: []
+
+# Backup and disaster recovery
+backup:
+  # Database backup
+  database:
+    enabled: true
+    schedule: "0 2 * * *"  # daily at 2 AM
+    retention_days: 30
+    compression: true
+    
+  # Configuration backup
+  configuration:
+    enabled: true
+    schedule: "0 1 * * 0"  # weekly on Sunday at 1 AM
+    retention_weeks: 12
+  
+  # Model backup
+  models:
+    enabled: true
+    schedule: "0 3 * * 0"  # weekly on Sunday at 3 AM
+    retention_versions: 10
+
+# Environment-specific overrides
+environments:
+  development:
+    logging:
+      level: "DEBUG"
+    api:
+      security:
+        enable_authentication: false
+    monitoring:
+      alerts:
+        enabled: false
+  
+  staging:
+    prediction:
+      training:
+        auto_retrain: false
+    simulation:
+      execution:
+        max_concurrent_simulations: 1
+  
+  production:
+    logging:
+      level: "WARNING"
+    performance:
+      resources:
+        max_memory_mb: 4096
+    backup:
+      database:
+        schedule: "0 */6 * * *"  # every 6 hours

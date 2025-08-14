@@ -43,4 +43,27 @@
                 "set_tid_address", "setuid", "setxattr", "shmat", "shmctl", "shmdt", "shmget",
                 "shutdown", "sigaltstack", "signalfd", "signalfd4", "sigreturn", "socket",
                 "socketpair", "splice", "stat", "statfs", "symlink", "symlinkat", "sync",
-                "syncfs", "sync_file_range", /*"syscall
+                "syncfs", "sync_file_range", /*"syscall",*/ "sysinfo", /*"syslog",*/ "tee", "tgkill",
+                "time", "timer_create", "timer_delete", "timerfd_create", "timerfd_gettime",
+                "timerfd_settime", "timer_getoverrun", "timer_gettime", "timer_settime",
+                "times", "tkill", "truncate", "umask", /*"umount2",*/ "uname", "unlink",
+                "unlinkat", /*"unshare",*/ "utime", "utimensat", "utimes", "vfork", "vmsplice",
+                "wait4", "waitid", "waitpid", "write", "writev"
+            ],
+            "action": "SCMP_ACT_ALLOW",
+            "comment": "Allow common, generally safe syscalls"
+        },
+        {
+             "names": [
+                "add_key", "request_key", "keyctl", "kexec_load", "kexec_file_load", "ptrace",
+                "process_vm_readv", "process_vm_writev", "reboot", "mount", "umount2",
+                "swapon", "swapoff", "syslog", "bpf", "perf_event_open", "setns", "unshare",
+                "clone3" # Often used by modern Python/libraries, but can be risky
+                # Consider blocking more network-related syscalls if network disabled:
+                # "socket", "connect", "bind", "listen", "accept", "sendto", "recvfrom"
+             ],
+             "action": "SCMP_ACT_ERRNO",
+             "comment": "Explicitly block dangerous or unnecessary syscalls"
+        }
+    ]
+}

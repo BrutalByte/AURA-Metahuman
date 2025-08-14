@@ -13,7 +13,13 @@ RUN apt-get update && apt-get install -y \
 
 WORKDIR /app
 
-# Copy requirements first for better caching
+# Install numpy separately as it's a dependency for other packages
+RUN pip install --no-cache-dir numpy
+
+# Upgrade pip
+RUN pip install --upgrade pip
+
+# Copy requirements for other packages
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 

@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package aura.search;
+
+// Service for performing searches.
+service SearchService {
+  // Performs a search.
+  rpc Search(SearchRequest) returns (SearchResponse);
+}
+
+// Request to perform a search.
+message SearchRequest {
+  string query = 1;     // The search query.
+  string engine = 2;    // The search engine to use (e.g., "google", "bing", "local").
+}
+
+// A search result.
+message SearchResult {
+  string title = 1;     // The title of the search result.
+  string url = 2;       // The URL of the search result.
+  string snippet = 3;   // A snippet of the search result.
+}
+
+// Response from a search query.
+message SearchResponse {
+  repeated SearchResult results = 1;
+}
