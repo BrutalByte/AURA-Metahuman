@@ -6,7 +6,7 @@ pydantic-settings==2.1.0
 
 # HTTP client for health checks
 httpx==0.25.2
-aiohttp==3.9.1
+aiohttp==3.13.3
 
 # WebSocket support
 websockets==12.0
